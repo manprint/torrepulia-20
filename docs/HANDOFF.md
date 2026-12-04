@@ -196,6 +196,22 @@ scheda prodotto (`mc-product-formats`) le righe restano link e i pannelli nascos
 - "Read next" del riquadro consigliato tradotto in "Leggi anche" (3.42.0).
 - Le migrazioni sulle guide toccano solo il testo originale: le modifiche dall'editor restano.
 
+## 4/12: prenotazioni respinte da Cloudflare Turnstile (richieste 1.19.0)
+
+- **Sintomo:** su /prenotailtuoolio l'invio rispondeva 422 "La verifica umana di CloudFlare non è
+  riuscita." (`missing-input-response`: token assente). /contactus e /la-tua-richiesta funzionavano.
+- **Causa:** il modulo della pagina di prenotazione è caricato dopo l'apertura della pagina
+  (`data-review-lazy`, `review.js`) e Odoo 20 avvia le interazioni solo su ciò che c'è al
+  caricamento: `TurnstileCaptcha` (`form[data-captcha]`) non partiva, quindi niente widget e niente
+  token. Il guasto c'è da quando l'utente ha attivato Turnstile (`website_cf_turnstile`).
+- **Correzione:** `review.js` avvia le interazioni native sul markup inserito (e le ferma alla
+  chiusura); l'invio si ferma con "Completa la verifica di sicurezza prima di inviare." anche quando
+  il widget c'è ma il token manca (es. subito dopo il reset che segue un errore).
+- **Verifica in produzione senza invii:** `form[data-tp-review-form] .s_turnstile_container` deve
+  esistere su /prenotailtuoolio dopo il caricamento del modulo (prima: 0).
+- Il login `/web/login` chiede Turnstile a ogni accesso con password (`_should_captcha_login`), anche
+  per lo staff: chi non vede passare il widget non entra.
+
 ## 5/11 pomeriggio: guida alla Peranzana e titolo della guida all'olio nuovo (tema 3.54.0)
 
 - **Search Console (5/11):** "olio torremaggiore" e "olio peranzana torremaggiore" hanno 44 impressioni e

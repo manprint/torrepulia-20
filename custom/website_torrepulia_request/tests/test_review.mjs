@@ -8,7 +8,7 @@ const source = (await readFile(new URL('../static/src/js/review.js', import.meta
 const storeSource = await readFile(new URL('../static/src/js/request_store.js', import.meta.url), 'utf8');
 const { RequestSelectionStore } = await import(`data:text/javascript;base64,${Buffer.from(storeSource).toString('base64')}`);
 
-function fixture() {
+function fixture(globals = {}) {
     class RecaptchaForm { onSubmit() { return 'native'; } }
     const redirects = [];
     function patch(target, extension) {
@@ -20,7 +20,7 @@ function fixture() {
     const context = { Interaction: class {}, RecaptchaForm, patch,
         ReCaptcha: class {}, registry: { category: () => ({ add() {} }) },
         _t: (text, ...args) => text.replace(/%s/g, () => args.shift()),
-        window: { location: { assign: url => redirects.push(url) } } };
+        window: { location: { assign: url => redirects.push(url) } }, ...globals };
     runInNewContext(source + '\nglobalThis.exports = { SubmissionAttempt, RequestReview, renderCompactLines };', context);
     return { ...context.exports, RecaptchaForm, redirects };
 }
@@ -118,6 +118,40 @@ test('failed submit retains every contact value and never navigates to success',
     assert.equal(f.redirects.length, 0);
     assert.equal(f.ui.busy, false);
     assert.equal(f.errors[0].fields[0], 'email');
+});
+
+test('submit without a Cloudflare token waits instead of sending a request that fails', async () => {
+    const sent = [];
+    const f = uiFixture(async (payload, tokens) => { sent.push(tokens); return { ok: true, success_url: '/la-tua-richiesta/conferma' }; });
+    f.ui.form.querySelector = selector => selector === '.s_turnstile_container' ? {} : null;
+    f.values.turnstile_captcha = { value: '' };
+    await f.RequestReview.prototype.submit.call(f.ui, { preventDefault() {} });
+    assert.equal(sent.length, 0);
+    assert.equal(f.errors[0].message, 'Completa la verifica di sicurezza prima di inviare.');
+    f.values.turnstile_captcha.value = 'cf-token';
+    await f.RequestReview.prototype.submit.call(f.ui, { preventDefault() {} });
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0].turnstile_captcha, 'cf-token');
+    assert.deepEqual(f.redirects, ['/la-tua-richiesta/conferma']);
+});
+
+test('lazily loaded form gets the native interactions, so the Cloudflare widget too', async () => {
+    const started = [], stopped = [], cleanups = [];
+    const status = { name: 'status' }, form = { name: 'form' };
+    const el = { html: 'ORIGINAL', children: [], hasAttribute: name => name === 'data-review-lazy', closest: () => ({}),
+        get innerHTML() { return this.html; },
+        set innerHTML(value) { this.html = value; this.children = value === 'ORIGINAL' ? [] : [status, form]; },
+        querySelector: () => form };
+    const f = fixture({ fetch: async () => ({ ok: true, text: async () => '<p></p><form data-captcha="website_form"></form>' }) });
+    const ui = Object.create(f.RequestReview.prototype);
+    Object.assign(ui, { el, addListener() {}, refresh: async () => {}, registerCleanup: fn => cleanups.push(fn),
+        services: { 'public.interactions': { startInteractions: node => started.push(node), stopInteractions: node => stopped.push(node) },
+            'torrepulia.request': { subscribe: () => () => {}, read: async () => state } } });
+    await ui.start();
+    assert.deepEqual(started, [status, form]);
+    for (const cleanup of cleanups.reverse()) cleanup();
+    assert.deepEqual(stopped, [status, form]);
+    assert.equal(el.innerHTML, 'ORIGINAL');
 });
 
 test('confirmed submission navigates immediately without publishing an empty draft first', async () => {

@@ -101,6 +101,12 @@ export class RequestReview extends Interaction {
             const html = await response.text();
             if (!this.active) return;
             this.el.innerHTML = html;
+            // Odoo starts interactions only on what is in the page at load: without this the
+            // injected form never gets the Cloudflare Turnstile widget and every submit fails.
+            const injected = [...this.el.children];
+            const interactions = this.services['public.interactions'];
+            for (const node of injected) interactions.startInteractions(node);
+            this.registerCleanup(() => { for (const node of injected) interactions.stopInteractions(node); });
         }
         this.store = this.services['torrepulia.request'];
         this.form = this.el.querySelector('[data-tp-review-form]');
@@ -289,7 +295,9 @@ export class RequestReview extends Interaction {
     async submit(event) {
         event.preventDefault();
         if (this.busy) return;
-        if (this.form.querySelector('.cf_form_disabled')) {
+        // After a failed submit the widget is reset and has no token until Cloudflare issues a new one.
+        if (this.form.querySelector('.cf_form_disabled') || (this.form.querySelector('.s_turnstile_container')
+                && !this.form.elements.namedItem('turnstile_captcha')?.value)) {
             this.error(_t('Completa la verifica di sicurezza prima di inviare.')); return;
         }
         if (!this.attempt.pending && !this.form.reportValidity()) return;
