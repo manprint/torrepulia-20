@@ -28,8 +28,8 @@ WEEKDAYS = ('lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato
 MONTHS = ('gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto',
           'settembre', 'ottobre', 'novembre', 'dicembre')
 
-# Created once, unpublished, with their photo and one piece each: the owner checks prices and
-# publishes. Name, short line for the card, price (to validate).
+# Created once, published, with their photo and one piece each (prices confirmed by the owner on 7/12).
+# Name, short line for the card, price.
 ORCI = (
     ('orcio_filo_amore', "Orcio Un filo d'amore",
      "Cuore turchese e «Ancora un filo d'olio per favore». Per chi mette il cuore anche a tavola.", 29.9),
@@ -176,7 +176,7 @@ class Website(models.Model):
 
     @api.model
     def _torrepulia_install_orci(self):
-        """Category, attributes, unpublished products, menu entry and Christmas dates, once each."""
+        """Category, attributes, published products, menu entry and Christmas dates, once each."""
         for website in self.search([('torrepulia_theme_enabled', '=', True)]):
             category = self.env.ref(CATEGORY, raise_if_not_found=False)
             if not category:
@@ -202,7 +202,7 @@ class Website(models.Model):
                 product = self.env['product.template'].create({
                     # The dedication jar is painted on order: no stock to count.
                     'name': name, 'type': 'consu', 'is_storable': key != DEDICATION[0], 'list_price': price,
-                    'sale_ok': True, 'is_published': False, 'website_id': website.id,
+                    'sale_ok': True, 'is_published': True, 'website_id': website.id,
                     'image_1920': website._torrepulia_orci_photo(key),
                     'public_categ_ids': [(4, (year if key in [row[0] for row in YEAR_ROUND] else category).id)],
                     'description_sale': line,

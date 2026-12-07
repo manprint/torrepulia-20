@@ -205,8 +205,8 @@ scheda prodotto (`mc-product-formats`) le righe restano link e i pannelli nascos
   collegato (il Builder non salva mai prezzi o giacenze).
 - **Prodotti** (migrazione 3.55.0, `_torrepulia_install_orci`, una volta sola): categoria shop "Orci d'Autore",
   8 orci a 29,90 € e "Parole d'Olio, con la tua dedica" a 34,90 € (attributi senza varianti "Disegno" e
-  "Dedica" a testo libero; non a magazzino, si dipinge su ordine). **Creati non pubblicati, senza foto né
-  giacenza; prezzi ipotetici dell'analisi da confermare.** Collegati alla carta "Raccolto 2026".
+  "Dedica" a testo libero; non a magazzino, si dipinge su ordine). **Creati pubblicati (prezzi confermati
+  dall'utente il 7/12), con foto e un pezzo ciascuno.** Collegati alla carta "Raccolto 2026".
 - Voce di menu "Orci d'Autore" dopo lo Shop; in /shop gli orci escono dalle righe dell'olio e c'è una fascia
   che porta alla pagina; tolta la barra categorie nativa. Etichette sulle card: "Pezzo unico", "Ultimi N",
   "Esaurito". Per gli orci niente "Prenota il nuovo raccolto".
@@ -230,7 +230,7 @@ scheda prodotto (`mc-product-formats`) le righe restano link e i pannelli nascos
   **"Tutto l'anno"**, che sulla pagina ha un suo gruppo sotto la collezione di Natale. **Un pezzo per orcio**:
   la creazione mette 1 a magazzino e vieta gli ordini oltre la giacenza (tranne la dedica, dipinta su ordine).
   La card della dedica chiude la griglia di Natale (primo piano della scritta, non un altro orcio).
-- **Da fare:** confermare i prezzi, pubblicare. Test: `tests/test_orci.py` (6 test, verdi in locale; il primo
+- **7/12: in produzione** (merge di `feat/orci-d-autore` su `main`). Test: `tests/test_orci.py` (6 test, verdi in locale; il primo
   giro subito dopo `-u` può andare in timeout HTTP mentre si compilano gli asset, il secondo passa).
 
 ## 4/12: prenotazioni respinte da Cloudflare Turnstile (richieste 1.19.0)

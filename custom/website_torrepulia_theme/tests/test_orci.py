@@ -15,7 +15,7 @@ class TestOrci(HttpCase):
             self.website.torrepulia_theme_enabled = True
         self.env['website']._torrepulia_install_orci()
 
-    def test_install_is_idempotent_and_unpublished(self):
+    def test_install_is_idempotent(self):
         products = self.env['product.template'].search([('public_categ_ids', 'in', self.env.ref(M + 'public_category_orci').ids)])
         self.env['website']._torrepulia_install_orci()
         again = self.env['product.template'].search([('public_categ_ids', 'in', self.env.ref(M + 'public_category_orci').ids)])
