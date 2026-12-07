@@ -38,6 +38,8 @@
     </page>
     <page key="reservation" url="/prenotailtuoolio" title="Prenota l'olio nuovo 2026/2027 | Torrepulia" description="Prenota l'olio nuovo Peranzana della campagna 2026/2027. Latta e Bag in Box da 5 litri, filtrato o non filtrato.">
         <snippet ref="s_torrepulia_reservation_hero"/><snippet ref="s_torrepulia_reservation_conditions"/><snippet ref="s_torrepulia_reservation_form"/></page>
+    <page key="orci" url="/orci-d-autore" title="Orci d'Autore dipinti a mano con olio Peranzana | Torrepulia" description="Orci in ceramica da 500 ml dipinti a mano, pezzi unici con il nostro extravergine Peranzana. Regali di Natale, dediche e bomboniere da Torremaggiore.">
+        <snippet ref="s_torrepulia_orci_opening"/><snippet ref="s_torrepulia_orci_collection"/><snippet ref="s_torrepulia_orci_making"/><snippet ref="s_torrepulia_orci_dedication"/><snippet ref="s_torrepulia_orci_events"/></page>
     <page key="thanks" url="/richiesta-inviata" title="Richiesta ricevuta | Torrepulia" description="La tua richiesta è stata ricevuta." indexed="false">
         <section class="tp-section tp-thanks" data-snippet="s_text_block" data-name="Richiesta ricevuta"><div class="container tp-reading"><h1>Grazie per averci scritto.</h1><p class="lead">Abbiamo ricevuto la tua richiesta. Ti risponderemo al recapito che hai indicato.</p><a class="btn btn-primary" href="/shop">Scopri La Regina</a><a class="tp-text-link ms-3" href="/">Torna alla homepage</a></div></section>
     </page>

@@ -113,7 +113,7 @@
                 <div class="tp-shop-row-action">
                     <span t-if="not tp_info.get('hide_price')" class="tp-shop-price" t-out="tp_info['price']" t-options="{'widget': 'monetary', 'display_currency': tp_info['currency']}"/>
                     <a t-if="tp_preorder" class="btn btn-primary" t-att-href="tp_preorder">Prenota</a>
-                    <a t-elif="tp_sold_out and tp_season" class="btn btn-outline-primary" t-att-href="tp_season['url']">Prenota il nuovo raccolto</a>
+                    <a t-elif="tp_sold_out and tp_season and not p._torrepulia_is_orcio()" class="btn btn-outline-primary" t-att-href="tp_season['url']">Prenota il nuovo raccolto</a>
                     <a t-elif="tp_sold_out" class="btn btn-outline-primary" t-att-href="p.website_url">Dettagli</a>
                     <a t-else="" class="btn btn-primary" t-att-href="p.website_url">Acquista</a>
                 </div>

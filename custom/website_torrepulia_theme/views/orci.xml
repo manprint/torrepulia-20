@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Filled into [data-tp-orci-collection] on each visit (models/orci.py, js/orci.js): cards, deadlines. -->
+    <template id="orci_collection" name="Orci d'Autore: collection">
+        <ul t-if="deadlines" class="tp-orci-deadlines">
+            <li t-foreach="deadlines" t-as="note" t-out="note"/>
+        </ul>
+        <t t-if="cards" t-call="website_torrepulia_theme.orci_cards" group="cards" label.f="Orci d&#8217;Autore di Natale"/>
+        <div t-if="year_cards" class="tp-orci-year">
+            <h3>Tutto l&#8217;anno</h3>
+            <p>Il nostro marchio e i rami d&#8217;ulivo: un regalo che non aspetta le feste, per un compleanno, un grazie, un ospite.</p>
+        </div>
+        <t t-if="year_cards" t-call="website_torrepulia_theme.orci_cards" group="year_cards" label.f="Orci d&#8217;Autore per tutto l&#8217;anno"/>
+        <p t-if="not cards and not year_cards" class="tp-orci-empty">Gli orci sono in forno: la collezione arriva tra pochi giorni. Vuoi prenotarne uno? <a href="/contactus">Scrivici</a>.</p>
+    </template>
+
+    <template id="orci_cards" name="Orci d'Autore: cards">
+        <ul class="tp-orci-grid" t-att-aria-label="label">
+            <li t-foreach="group" t-as="card" t-att-id="'tp-orcio-dedica' if card['dedication'] else None"
+                t-attf-class="tp-orci-card #{'is-dedication' if card['dedication'] else ''} #{'is-sold-out' if card['sold_out'] else ''}">
+                <t t-set="p" t-value="card['product']"/>
+                <a class="tp-orci-card-photo" t-att-href="p.website_url" tabindex="-1" aria-hidden="true">
+                    <img t-att-src="'/web/image/product.template/%s/image_512' % p.id" alt="" loading="lazy" width="512" height="640"/>
+                    <span t-if="card['stock']" class="tp-orci-stock" t-out="card['stock']"/>
+                </a>
+                <div class="tp-orci-card-copy">
+                    <p t-if="card['dedication']" class="tp-orci-card-kicker">Con la tua dedica</p>
+                    <h3><a t-att-href="p.website_url" t-out="card['title']"/></h3>
+                    <p t-if="p.description_sale" class="tp-orci-card-line" t-out="p.description_sale"/>
+                </div>
+                <div class="tp-orci-card-action">
+                    <span t-if="not card['info'].get('hide_price')" class="tp-orci-price" t-out="card['info']['price']" t-options="{'widget': 'monetary', 'display_currency': card['info']['currency']}"/>
+                    <span t-if="card['sold_out']" class="btn btn-outline-primary disabled" aria-disabled="true">Esaurito</span>
+                    <a t-elif="card['dedication']" class="btn btn-primary" t-att-href="p.website_url">Scrivi la dedica<span class="visually-hidden"> per <t t-out="card['title']"/></span></a>
+                    <a t-else="" class="btn btn-primary" t-att-href="p.website_url">Scegli<span class="visually-hidden"> <t t-out="card['title']"/></span></a>
+                </div>
+            </li>
+        </ul>
+    </template>
+
+    <!-- /shop: the jars have their own page, a band links it under the new-oil band. -->
+    <template id="shop_orci" name="Orci d'Autore shop band">
+        <section t-if="website._torrepulia_orci_products()" class="tp-season tp-season-orci" aria-labelledby="tp-season-orci-title">
+            <img class="tp-season-photo" src="/website_torrepulia_theme/static/src/cinematic/orci/orci-trio.webp"
+                 alt="Tre orci dipinti a mano con alberi di Natale, un cuore e una renna" width="960" height="1200" loading="lazy"/>
+            <div class="tp-season-copy">
+                <h2 id="tp-season-orci-title">Orci d&#8217;Autore</h2>
+                <p>Dipinti a mano, pezzi unici, con dentro La Regina. Il regalo di Natale che resta.</p>
+            </div>
+            <a class="btn tp-season-action" href="/orci-d-autore">Scopri gli orci</a>
+        </section>
+    </template>
+
+    <template id="shop_orci_rows" inherit_id="website_torrepulia_theme.shop_boutique" name="Orci d'Autore in the shop">
+        <xpath expr="//t[@t-call='website_torrepulia_theme.shop_season']" position="after">
+            <t t-if="website.torrepulia_theme_enabled and not search and not category" t-call="website_torrepulia_theme.shop_orci"/>
+        </xpath>
+    </template>
+
+    <template id="shop_rows_orci" inherit_id="website_torrepulia_theme.shop_rows" name="Shop rows without the jars">
+        <xpath expr="//li[hasclass('tp-shop-row')]" position="attributes">
+            <attribute name="t-foreach">website._torrepulia_shop_formats(products, category, search)</attribute>
+        </xpath>
+    </template>
+
+    <!-- Odoo's category strip would show an empty "Orci d'Autore" tile: the band above links the jars. -->
+    <template id="shop_no_category_strip" inherit_id="website_sale.products" name="Torrepulia shop without category strip">
+        <xpath expr="//t[@t-call='website_sale.filmstrip_categories']" position="attributes">
+            <attribute name="t-if">opt_wsale_categories_top and category_entries and not website.torrepulia_theme_enabled</attribute>
+        </xpath>
+    </template>
+
+    <template id="pdp_assurances_orci" inherit_id="website_torrepulia_theme.pdp_assurances" name="Orci d'Autore assurances">
+        <xpath expr="//li[1]" position="attributes">
+            <attribute name="t-if">not product._torrepulia_is_orcio()</attribute>
+        </xpath>
+        <xpath expr="//li[1]" position="after">
+            <li t-if="product._torrepulia_is_orcio()">Dipinto a mano: ogni orcio è unico. Spedito da Torremaggiore in un imballo protetto per la ceramica</li>
+        </xpath>
+        <xpath expr="//li[a[@t-out='tp_phone']]" position="replace">
+            <li><t t-if="product._torrepulia_is_orcio()">Domande sull'orcio o sulla dedica?</t><t t-else="">Domande sul formato giusto?</t> <a t-att-href="'tel:%s' % tp_phone.replace(' ', '')" t-out="tp_phone"/></li>
+        </xpath>
+    </template>
+
+    <record id="res_config_settings_orci" model="ir.ui.view">
+        <field name="name">res.config.settings.torrepulia.orci</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='website_payment_block']" position="before">
+                <block title="Torrepulia — Orci d'Autore" id="torrepulia_orci_settings">
+                    <setting string="Ultimo giorno per Natale" help="Compare sulla pagina /orci-d-autore fino a questa data compresa. Vuoto: nessuna nota.">
+                        <field name="torrepulia_gift_order_by"/>
+                    </setting>
+                    <setting string="Ultimo giorno per la dedica" help="Gli orci con dedica vanno dipinti dopo l'ordine: di solito qualche giorno prima.">
+                        <field name="torrepulia_gift_dedication_by"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

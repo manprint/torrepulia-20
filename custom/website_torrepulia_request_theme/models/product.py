@@ -22,6 +22,13 @@ class ProductTemplate(models.Model):
     torrepulia_food_pairings = fields.Html('Abbinamenti in cucina', translate=True)
     torrepulia_shipping_storage = fields.Html('Spedizione e conservazione', translate=True)
 
+    def _request_stock_notice(self, website):
+        # A sold-out painted jar is gone for good: no new-harvest reservation in its place.
+        notice = super()._request_stock_notice(website)
+        if self._torrepulia_is_orcio():
+            notice['preorder_url'] = False
+        return notice
+
     def _torrepulia_retext_sensory(self):
         """Sensory profile in the words of 25/10, in every language; the old text stays in the chatter."""
         for code, _name in self.env['res.lang'].get_installed():

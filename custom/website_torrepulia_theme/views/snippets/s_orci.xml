@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Orci d'Autore (/orci-d-autore): editable sections; the collection is filled on each visit (models/orci.py). -->
+    <template id="s_torrepulia_orci_opening" name="Orci d'Autore: apertura">
+        <section class="s_torrepulia_snippet tp-orci-opening o_colored_level" data-snippet="s_torrepulia_orci_opening" data-name="Orci d'Autore: apertura">
+            <div class="container">
+                <div class="row gy-5 gx-4 gx-xl-5 align-items-center">
+                    <div class="col-12 col-lg-7 o_colored_level">
+                        <p class="tp-orci-eyebrow">Orci d&#8217;Autore &#183; Natale 2026</p>
+                        <h1>L&#8217;olio si assapora.<br/>L&#8217;arte rimane.</h1>
+                        <p class="lead tp-orci-lead">Orci in ceramica dipinti a mano, uno per uno, e riempiti con il nostro extravergine Peranzana del raccolto 2026. Un regalo che resta anche quando l&#8217;olio &#232; finito.</p>
+                        <div class="tp-orci-actions">
+                            <a class="btn btn-primary" href="#collezione">Scopri la collezione</a>
+                            <a class="tp-text-link" href="#dedica">Scrivi la tua dedica</a>
+                        </div>
+                        <ul class="tp-orci-facts">
+                            <li>Dipinti a mano</li>
+                            <li>Pezzi unici</li>
+                            <li>500 ml di La Regina</li>
+                        </ul>
+                    </div>
+                    <div class="col-12 col-lg-5 o_colored_level">
+                        <img class="img img-fluid w-100 tp-orci-photo" src="/website_torrepulia_theme/static/src/cinematic/orci/orci-trio.webp" alt="Tre orci dipinti a mano: un albero di Natale a spirale, il cuore con la scritta Ancora un filo d'olio per favore e il musetto di una renna" width="960" height="1200" loading="eager" fetchpriority="high"/>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="s_torrepulia_orci_collection" name="Orci d'Autore: collezione">
+        <section id="collezione" class="s_torrepulia_snippet tp-orci-collection o_colored_level" data-snippet="s_torrepulia_orci_collection" data-name="Orci d'Autore: collezione">
+            <div class="container">
+                <div class="tp-orci-heading">
+                    <h2>La collezione di Natale</h2>
+                    <p>Ogni disegno ha un nome e pochi pezzi. Quando un orcio &#232; venduto, il prossimo sar&#224; diverso.</p>
+                </div>
+                <div class="tp-orci-holder" data-tp-orci-collection=""><p class="tp-orci-loading">Stiamo preparando la collezione&#8230;</p></div>
+            </div>
+        </section>
+    </template>
+
+    <template id="s_torrepulia_orci_making" name="Orci d'Autore: come nascono">
+        <section id="come-nascono" class="s_torrepulia_snippet tp-orci-making o_colored_level" data-snippet="s_torrepulia_orci_making" data-name="Orci d'Autore: come nascono">
+            <div class="container">
+                <div class="row gy-5 gx-4 gx-xl-5 align-items-center">
+                    <div class="col-12 col-lg-5 o_colored_level">
+                        <img class="img img-fluid w-100 tp-orci-clip" data-tp-clip="orci-ramo-ulivo" src="/website_torrepulia_theme/static/src/cinematic/clips/orci-ramo-ulivo-poster.webp" alt="Una mano dipinge un ramo d'ulivo con le olive su un orcio bianco" width="480" height="600" loading="lazy"/>
+                    </div>
+                    <div class="col-12 col-lg-6 offset-lg-1 o_colored_level">
+                        <h2>Nessun orcio &#232; uguale a un altro.</h2>
+                        <p>Li dipinge a mano un&#8217;artista amica della nostra famiglia, a mano libera, un tratto alla volta. La cottura in forno fissa i colori, poi noi li riempiamo con La Regina, l&#8217;olio dei nostri ulivi di Torremaggiore.</p>
+                        <dl class="tp-orci-specs">
+                            <div><dt>Formato</dt><dd>Orcio in ceramica da 500 ml</dd></div>
+                            <div><dt>Olio</dt><dd>Extravergine Peranzana, raccolto 2026</dd></div>
+                            <div><dt>Decorazione</dt><dd>A mano, fissata con la cottura</dd></div>
+                            <div><dt>Ogni pezzo</dt><dd>Unico: il tuo pu&#242; differire dalla foto</dd></div>
+                        </dl>
+                        <a class="tp-text-link" href="/l-olio">Scopri il nostro olio</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="s_torrepulia_orci_dedication" name="Orci d'Autore: dedica">
+        <section id="dedica" class="s_torrepulia_snippet tp-orci-dedication o_colored_level" data-snippet="s_torrepulia_orci_dedication" data-name="Orci d'Autore: dedica">
+            <div class="container">
+                <div class="row gy-4 gx-4 gx-xl-5 align-items-center">
+                    <div class="col-12 col-lg-6 o_colored_level">
+                        <p class="tp-orci-eyebrow">Parole d&#8217;Olio</p>
+                        <h2>Le parole pi&#249; belle, scegli tu come scriverle.</h2>
+                        <p>Una frase, un nome, una data. Scegli il disegno e scrivi la tua dedica: la dipingiamo a mano sul tuo orcio, dopo il tuo ordine.</p>
+                        <a class="btn btn-primary" href="#tp-orcio-dedica">Crea il tuo orcio</a>
+                    </div>
+                    <div class="col-12 col-lg-5 offset-lg-1 o_colored_level">
+                        <blockquote class="tp-orci-quote">
+                            <p>&#171;Ancora un filo d&#8217;olio per favore&#187;</p>
+                            <footer>La dedica che ha dato il via alla collezione</footer>
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- Home band, inserted once before the family section (migration 20.0.3.56.0); then it belongs to the Builder. -->
+    <template id="s_torrepulia_home_orci" name="Orci d'Autore: fascia in home">
+        <section id="orci" class="s_torrepulia_snippet tp-home-orci o_colored_level" data-snippet="s_torrepulia_home_orci" data-name="Orci d'Autore in home" aria-labelledby="home-orci-title">
+            <div class="container">
+                <div class="tp-home-orci-grid">
+                    <div class="tp-home-orci-copy">
+                        <h2 id="home-orci-title">Un regalo <em>che resta.</em></h2>
+                        <p>Orci in ceramica dipinti a mano, uno per uno, con dentro La Regina. Quando l&#8217;olio finisce, l&#8217;orcio resta sulla tavola di chi lo riceve.</p>
+                        <p class="tp-home-orci-note">Pezzi unici da 500 ml. Anche con la tua dedica.</p>
+                        <div class="tp-home-orci-actions">
+                            <a class="btn btn-primary" href="/orci-d-autore">Scopri gli Orci d&#8217;Autore</a>
+                            <a class="tp-text-link" href="/orci-d-autore#dedica">Scrivi una dedica</a>
+                        </div>
+                    </div>
+                    <ul class="tp-home-orci-shelf" aria-label="Alcuni orci della collezione">
+                        <li>
+                            <a href="/orci-d-autore#collezione">
+                                <span class="tp-home-orci-niche"><img src="/website_torrepulia_theme/static/src/cinematic/orci/home-filo-amore.webp" alt="Orcio con un cuore turchese e la scritta Ancora un filo d'olio per favore" width="600" height="840" loading="lazy"/></span>
+                                <span class="tp-home-orci-name">Un filo d&#8217;amore</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/orci-d-autore#collezione">
+                                <span class="tp-home-orci-niche"><img src="/website_torrepulia_theme/static/src/cinematic/orci/home-magia-natale.webp" alt="Orcio con un albero di Natale verde a spirale e la stella rossa" width="600" height="840" loading="lazy"/></span>
+                                <span class="tp-home-orci-name">Magia di Natale</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/orci-d-autore#collezione">
+                                <span class="tp-home-orci-niche"><img src="/website_torrepulia_theme/static/src/cinematic/orci/home-musetto-rosso.webp" alt="Orcio con il muso di una renna dal naso rosso" width="600" height="840" loading="lazy"/></span>
+                                <span class="tp-home-orci-name">Musetto rosso</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="s_torrepulia_orci_events" name="Orci d'Autore: bomboniere">
+        <section id="bomboniere" class="s_torrepulia_snippet tp-orci-events o_colored_level" data-snippet="s_torrepulia_orci_events" data-name="Orci d'Autore: bomboniere">
+            <div class="container">
+                <div class="tp-orci-events-inner">
+                    <p class="tp-orci-eyebrow">Bomboniere ed eventi</p>
+                    <h2>Un ricordo che non prende polvere.</h2>
+                    <p>Per matrimoni, battesimi, comunioni e feste: orci d&#8217;autore con i vostri nomi e la data, e dentro l&#8217;olio della nostra terra. Raccontaci il tuo evento e ti prepariamo una proposta.</p>
+                    <a class="btn btn-outline-light" href="/contactus">Richiedi un preventivo</a>
+                </div>
+            </div>
+        </section>
+    </template>
+</odoo>

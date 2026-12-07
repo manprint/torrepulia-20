@@ -8,3 +8,4 @@ from . import seo
 from . import product_feed
 from . import sale_order
 from . import reviews
+from . import orci

@@ -8,7 +8,7 @@ Includes editable editorial snippets, a curated homepage, product/shop styling,
 and local brand imagery sourced from the current Torrepulia website.
     """,
     "category": "Theme",
-    "version": "20.0.3.54.0",
+    "version": "20.0.3.57.0",
     "author": "Torrepulia",
     "license": "LGPL-3",
     "depends": [
@@ -33,6 +33,7 @@ and local brand imagery sourced from the current Torrepulia website.
         "views/snippets/s_reservation_campaign.xml",
         "views/snippets/s_editorial_facts.xml",
         "views/snippets/s_forms.xml",
+        "views/snippets/s_orci.xml",
         "views/header.xml",
         "views/footer.xml",
         "views/shop_templates.xml",
@@ -57,6 +58,7 @@ and local brand imagery sourced from the current Torrepulia website.
         "views/mail_order.xml",
         "data/mail_order.xml",
         "data/branding.xml",
+        "views/orci.xml",
     ],
     "assets": {
         "web._assets_primary_variables": [
@@ -99,6 +101,8 @@ and local brand imagery sourced from the current Torrepulia website.
             "website_torrepulia_theme/static/src/js/navigation.js",
             "website_torrepulia_theme/static/src/scss/reservation_campaign.scss",
             "website_torrepulia_theme/static/src/js/reservation_campaign.js",
+            "website_torrepulia_theme/static/src/scss/orci.scss",
+            "website_torrepulia_theme/static/src/js/orci.js",
         ],
         # Product reviews: the portal chatter renders in a shadow root with its own bundles.
         "portal.assets_chatter": [

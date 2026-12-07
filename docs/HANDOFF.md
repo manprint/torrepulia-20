@@ -196,6 +196,43 @@ scheda prodotto (`mc-product-formats`) le righe restano link e i pannelli nascos
 - "Read next" del riquadro consigliato tradotto in "Leggi anche" (3.42.0).
 - Le migrazioni sulle guide toccano solo il testo originale: le modifiche dall'editor restano.
 
+## 5/12: Orci d'Autore (tema 3.55.0–3.57.0, richieste-tema 1.12.0), solo in locale, non committato
+
+- **Pagina `/orci-d-autore`** (seme `orci` in `data/pages.xml`, sezioni in `views/snippets/s_orci.xml`, stile
+  `scss/orci.scss`): apertura, collezione, come nascono (clip `orci-dipinti` dal video dell'utente), dedica,
+  bomboniere (→ /contactus). La collezione è un segnaposto `data-tp-orci-collection` riempito a ogni visita
+  dal server per i visitatori (`models/orci.py`, `website.page._get_response`) e da `js/orci.js` per chi è
+  collegato (il Builder non salva mai prezzi o giacenze).
+- **Prodotti** (migrazione 3.55.0, `_torrepulia_install_orci`, una volta sola): categoria shop "Orci d'Autore",
+  8 orci a 29,90 € e "Parole d'Olio, con la tua dedica" a 34,90 € (attributi senza varianti "Disegno" e
+  "Dedica" a testo libero; non a magazzino, si dipinge su ordine). **Creati non pubblicati, senza foto né
+  giacenza; prezzi ipotetici dell'analisi da confermare.** Collegati alla carta "Raccolto 2026".
+- Voce di menu "Orci d'Autore" dopo lo Shop; in /shop gli orci escono dalle righe dell'olio e c'è una fascia
+  che porta alla pagina; tolta la barra categorie nativa. Etichette sulle card: "Pezzo unico", "Ultimi N",
+  "Esaurito". Per gli orci niente "Prenota il nuovo raccolto".
+- **Date di Natale** (Impostazioni → eCommerce → "Torrepulia — Orci d'Autore"): 17/12 per tutti, 13/12 per la
+  dedica; la nota sparisce da sola dopo la data.
+- Artista **anonima** ("un'artista amica della nostra famiglia"). Foto provvisorie: fotogramma e clip dal video
+  in `../Orci`; la foto "Immagine ChatGPT" non va usata (testo sbagliato sull'orcio). In locale le schede hanno
+  ritagli del video e giacenze di prova, solo nel database locale.
+- **Fascia in home** (tema 3.56.0, `add_home_band`, una volta sola, backup `before_home_orci_*`): sezione
+  `s_torrepulia_home_orci` prima di "Prima dell'olio, una famiglia". "Un regalo che resta.", tre orci in nicchie
+  ad arco su una mensola (quello centrale più grande), ingresso legato allo scroll solo in CSS
+  (`animation-timeline: view()`, niente con "riduci movimento"), sollevamento al passaggio del mouse. Foto: vedi 7/12.
+- **7/12, foto dopo la cottura** (tema 3.57.0, `refresh_orci_media` + `_torrepulia_install_orci`, backup
+  `before_orci_photos_*`): le foto con lo sfondo tolto dall'utente (`../Orci/Edited`) sono ricomposte tutte uguali
+  (fondo avorio, ombra d'appoggio, 1200×1500, `static/src/cinematic/orci/cards/<chiave>.webp`) e caricate da
+  sole sui prodotti senza foto. Apertura e fascia dello shop: `orci-trio.webp`; archi in home: `home-*.webp`;
+  "Come nascono": clip `orci-ramo-ulivo` (dal video del ramo d'ulivo). Testo: "a mano libera, un tratto alla
+  volta" (sono pennarelli per ceramica, non pennelli). Scartate le foto con sfondi generati dall'IA (candela,
+  finestra) e i video mossi o bruciati. Le mani dell'artista nei video vanno bene (decisione dell'utente).
+- 3 orci nuovi (nomi approvati): "Auguri d'oro" (Natale), "Rami d'ulivo" e "Torrepulia" nella sottocategoria
+  **"Tutto l'anno"**, che sulla pagina ha un suo gruppo sotto la collezione di Natale. **Un pezzo per orcio**:
+  la creazione mette 1 a magazzino e vieta gli ordini oltre la giacenza (tranne la dedica, dipinta su ordine).
+  La card della dedica chiude la griglia di Natale (primo piano della scritta, non un altro orcio).
+- **Da fare:** confermare i prezzi, pubblicare. Test: `tests/test_orci.py` (6 test, verdi in locale; il primo
+  giro subito dopo `-u` può andare in timeout HTTP mentre si compilano gli asset, il secondo passa).
+
 ## 4/12: prenotazioni respinte da Cloudflare Turnstile (richieste 1.19.0)
 
 - **Sintomo:** su /prenotailtuoolio l'invio rispondeva 422 "La verifica umana di CloudFlare non è
