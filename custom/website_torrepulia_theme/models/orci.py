@@ -45,8 +45,8 @@ ORCI = (
      "Un abete a pois, la sua stella e una casetta. Per chi torna a casa per Natale.", 29.9),
     ('orcio_aspettando_natale', 'Orcio Aspettando Natale',
      "Palline colorate e pacchetti regalo. Per chi conta i giorni che mancano.", 29.9),
-    ('orcio_musetto_rosso', 'Orcio Musetto rosso',
-     "La renna dal naso rosso. Per i bambini di ogni età.", 29.9),
+    ('orcio_musetto_rosso', 'Orcio Renna sognante',
+     "Occhi chiusi, corna nere e il naso rosso: sogna già la notte di Natale. Per i bambini di ogni età.", 29.9),
     ('orcio_auguri_oro', "Orcio Auguri d'oro",
      "Merry Christmas in oro e un bosco di abeti colorati. Per fare gli auguri in grande.", 29.9),
 )
@@ -62,16 +62,23 @@ OLD_LINES = {
     'orcio_filo_amore': "Cuore rosso e «Ancora un filo d'olio per favore». Per chi mette il cuore anche a tavola.",
     'orcio_bosco_inverno': "Abeti verdi dipinti a pennellate libere. Per chi sogna una passeggiata nella neve.",
     'orcio_casa_feste': "Una casetta e il suo abete. Per chi torna a casa per Natale.",
+    'orcio_musetto_rosso': "La renna dal naso rosso. Per i bambini di ogni età.",
 }
+# Names changed after the launch (8/12: the reindeer is named as one), replaced only if untouched.
+OLD_NAMES = {'orcio_musetto_rosso': 'Orcio Musetto rosso'}
+# Photos taken again after the launch (8/12: the first heart was smudged), replaced on upgrade.
+NEW_PHOTOS = ('orcio_filo_amore', 'orcio_parole_olio')
 CATEGORY_YEAR = MODULE + '.public_category_orci_anno'
 PHOTOS = MODULE + '/static/src/cinematic/orci/cards/%s.webp'
 MEDIA = '/website_torrepulia_theme/static/src/cinematic/'
+# Where "Scrivi una dedica" leads: the dedication jar, its text field focused (js/orci.js).
+DEDICATION_URL = PAGE_URL + '/dedica'
+DEDICATION_FIELD = '#scrivi-dedica'
 DEDICATION = ('orcio_parole_olio', "Orcio Parole d'Olio, con la tua dedica",
               "Scegli il disegno e scrivi una frase, un nome o una data: lo dipingiamo per te.", 34.9)
 DECORATIONS = ('Cuore', 'Albero di Natale', "Ramo d'ulivo", 'Stella')
 DESCRIPTION = (
-    "<p>Un orcio in ceramica da 500 ml, dipinto a mano uno per uno da un'artista amica della nostra "
-    "famiglia e riempito con La Regina, il nostro olio extravergine Peranzana del raccolto 2026. "
+    "<p>Un orcio in ceramica da 500 ml, dipinto a mano uno per uno da un'artista e riempito con La Regina, il nostro olio extravergine Peranzana del raccolto 2026. "
     "La decorazione è fissata con la cottura in forno.</p>"
     "<p>Ogni orcio è un pezzo unico: il tuo può avere piccole differenze rispetto alla foto. "
     "Quando l'olio finisce, l'orcio resta.</p>"
@@ -194,8 +201,12 @@ class Website(models.Model):
             for key, name, line, price in ORCI + YEAR_ROUND + (DEDICATION,):
                 product = self.env.ref(MODULE + '.' + key, raise_if_not_found=False)
                 if product:
-                    if product.description_sale == OLD_LINES.get(key):
-                        product.description_sale = line
+                    for lang in [code for code, _name in self.env['res.lang'].get_installed()]:
+                        localized = product.with_context(lang=lang)
+                        if localized.name == OLD_NAMES.get(key):
+                            localized.name = name
+                        if localized.description_sale == OLD_LINES.get(key):
+                            localized.description_sale = line
                     if not product.image_1920:
                         product.image_1920 = website._torrepulia_orci_photo(key)
                     continue
@@ -328,6 +339,68 @@ NEW_MEDIA = {
 }
 # The videos show ceramic markers, not brushes.
 NEW_WORDS = {'una pennellata alla volta': 'a mano libera, un tratto alla volta'}
+
+
+# The first links went to the dedication section of the page: one step too many.
+NEW_LINKS = {'#dedica': DEDICATION_URL, '#tp-orcio-dedica': DEDICATION_URL, PAGE_URL + '#dedica': DEDICATION_URL}
+
+
+def link_dedication(env):
+    """The dedication buttons of the saved page and home lead straight to the product's text field."""
+    def change(root):
+        changed = False
+        for link in root.iter('a'):
+            if link.get('href') in NEW_LINKS:
+                link.set('href', NEW_LINKS[link.get('href')])
+                changed = True
+        return changed
+    rewrite_page(env, PAGE_URL, change, 'orci dedication links')
+    rewrite_page(env, '/', change, 'home orci dedication link')
+
+
+# The home band names three jars under their arches.
+NEW_NAMES = {'Musetto rosso': 'Renna sognante'}
+# 8/12: the artist is only "an artist" until her own chapter; the family tie is left out.
+ARTIST_WORDS = {
+    'Li dipinge a mano un’artista amica della nostra famiglia, a mano libera, un tratto alla volta.':
+        'Li dipinge a mano un’artista, un tratto alla volta.',
+    ' amica della nostra famiglia': '',
+}
+
+
+def refresh_orci_details(env):
+    """8/12: the new heart photo, the reindeer's name in the home band, the artist without the family tie."""
+    website = env['website']
+    for key in NEW_PHOTOS:
+        product = env.ref(MODULE + '.' + key, raise_if_not_found=False)
+        photo = website._torrepulia_orci_photo(key)
+        if product and photo:
+            product.image_1920 = photo
+    langs = [code for code, _name in env['res.lang'].get_installed()]
+    for key, *_ in ORCI + YEAR_ROUND + (DEDICATION,):
+        product = env.ref(MODULE + '.' + key, raise_if_not_found=False)
+        for lang in langs if product else ():
+            localized = product.with_context(lang=lang)
+            text = localized.description_ecommerce or ''
+            if ' amica della nostra ' in text:
+                localized.description_ecommerce = re.sub(r' amica della nostra\s+famiglia', '', text)
+
+    def change(root):
+        changed = False
+        for name in root.xpath('.//*[contains(concat(" ", @class, " "), " tp-home-orci-name ")]'):
+            if (name.text or '').strip() in NEW_NAMES:
+                name.text = NEW_NAMES[name.text.strip()]
+                changed = True
+        for element in root.iter():
+            for attribute in ('text', 'tail'):
+                for old, new in ARTIST_WORDS.items():
+                    value = getattr(element, attribute)
+                    if value and old in value:
+                        setattr(element, attribute, value.replace(old, new))
+                        changed = True
+        return changed
+    rewrite_page(env, PAGE_URL, change, 'orci artist')
+    rewrite_page(env, '/', change, 'home orci names')
 
 
 def refresh_orci_media(env):

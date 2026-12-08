@@ -31,7 +31,7 @@
                 <div class="tp-orci-card-action">
                     <span t-if="not card['info'].get('hide_price')" class="tp-orci-price" t-out="card['info']['price']" t-options="{'widget': 'monetary', 'display_currency': card['info']['currency']}"/>
                     <span t-if="card['sold_out']" class="btn btn-outline-primary disabled" aria-disabled="true">Esaurito</span>
-                    <a t-elif="card['dedication']" class="btn btn-primary" t-att-href="p.website_url">Scrivi la dedica<span class="visually-hidden"> per <t t-out="card['title']"/></span></a>
+                    <a t-elif="card['dedication']" class="btn btn-primary" t-att-href="p.website_url + '#scrivi-dedica'">Scrivi la dedica<span class="visually-hidden"> per <t t-out="card['title']"/></span></a>
                     <a t-else="" class="btn btn-primary" t-att-href="p.website_url">Scegli<span class="visually-hidden"> <t t-out="card['title']"/></span></a>
                 </div>
             </li>

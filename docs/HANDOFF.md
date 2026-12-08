@@ -230,6 +230,18 @@ scheda prodotto (`mc-product-formats`) le righe restano link e i pannelli nascos
   **"Tutto l'anno"**, che sulla pagina ha un suo gruppo sotto la collezione di Natale. **Un pezzo per orcio**:
   la creazione mette 1 a magazzino e vieta gli ordini oltre la giacenza (tranne la dedica, dipinta su ordine).
   La card della dedica chiude la griglia di Natale (primo piano della scritta, non un altro orcio).
+- **8/12, dedica in un clic** (tema 3.58.0, `link_dedication`, backup `before_orci_dedication_links_*` e
+  `before_home_orci_dedication_link_*`): "Scrivi una dedica" (home), "Scrivi la tua dedica" e "Crea il tuo orcio"
+  (pagina) portano a `/orci-d-autore/dedica`, che reindirizza all'orcio con dedica pubblicato + `#scrivi-dedica`;
+  `js/orci.js` mette il cursore nel campo "Dedica" (website_sale riscrive l'indirizzo e toglie il cancelletto: si
+  legge l'indirizzo d'arrivo da `performance.getEntriesByType('navigation')`). Senza orcio con dedica pubblicato:
+  `/orci-d-autore#dedica`. Anche "Scrivi la dedica" sulla card ha `#scrivi-dedica`.
+- **8/12, ritocchi** (stessa migrazione 3.58.0, `refresh_orci_details`, backup `before_orci_artist_*` e
+  `before_home_orci_names_*`): nuova foto del cuore turchese (`Orci/Bottiglia d'olio in ceramica con cuore
+  turchese.png`; il cuore della prima era rovinato) per "Un filo d'amore", per la dedica (primo piano), per la
+  nicchia in home e per il trio; "Musetto rosso" diventa **"Renna sognante"** (prodotto rinominato solo se il nome è
+  ancora quello vecchio, e il nome sotto la nicchia in home); tolto "amica della nostra famiglia" da pagina e schede:
+  resta solo "un'artista", in attesa di un capitolo dedicato a lei. Test: 8 in `tests/test_orci.py`.
 - **7/12: in produzione** (merge di `feat/orci-d-autore` su `main`). Test: `tests/test_orci.py` (6 test, verdi in locale; il primo
   giro subito dopo `-u` può andare in timeout HTTP mentre si compilano gli asset, il secondo passa).
 

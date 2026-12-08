@@ -11,7 +11,7 @@
                         <p class="lead tp-orci-lead">Orci in ceramica dipinti a mano, uno per uno, e riempiti con il nostro extravergine Peranzana del raccolto 2026. Un regalo che resta anche quando l&#8217;olio &#232; finito.</p>
                         <div class="tp-orci-actions">
                             <a class="btn btn-primary" href="#collezione">Scopri la collezione</a>
-                            <a class="tp-text-link" href="#dedica">Scrivi la tua dedica</a>
+                            <a class="tp-text-link" href="/orci-d-autore/dedica">Scrivi la tua dedica</a>
                         </div>
                         <ul class="tp-orci-facts">
                             <li>Dipinti a mano</li>
@@ -48,7 +48,7 @@
                     </div>
                     <div class="col-12 col-lg-6 offset-lg-1 o_colored_level">
                         <h2>Nessun orcio &#232; uguale a un altro.</h2>
-                        <p>Li dipinge a mano un&#8217;artista amica della nostra famiglia, a mano libera, un tratto alla volta. La cottura in forno fissa i colori, poi noi li riempiamo con La Regina, l&#8217;olio dei nostri ulivi di Torremaggiore.</p>
+                        <p>Li dipinge a mano un&#8217;artista, un tratto alla volta. La cottura in forno fissa i colori, poi noi li riempiamo con La Regina, l&#8217;olio dei nostri ulivi di Torremaggiore.</p>
                         <dl class="tp-orci-specs">
                             <div><dt>Formato</dt><dd>Orcio in ceramica da 500 ml</dd></div>
                             <div><dt>Olio</dt><dd>Extravergine Peranzana, raccolto 2026</dd></div>
@@ -70,7 +70,7 @@
                         <p class="tp-orci-eyebrow">Parole d&#8217;Olio</p>
                         <h2>Le parole pi&#249; belle, scegli tu come scriverle.</h2>
                         <p>Una frase, un nome, una data. Scegli il disegno e scrivi la tua dedica: la dipingiamo a mano sul tuo orcio, dopo il tuo ordine.</p>
-                        <a class="btn btn-primary" href="#tp-orcio-dedica">Crea il tuo orcio</a>
+                        <a class="btn btn-primary" href="/orci-d-autore/dedica">Crea il tuo orcio</a>
                     </div>
                     <div class="col-12 col-lg-5 offset-lg-1 o_colored_level">
                         <blockquote class="tp-orci-quote">
@@ -94,7 +94,7 @@
                         <p class="tp-home-orci-note">Pezzi unici da 500 ml. Anche con la tua dedica.</p>
                         <div class="tp-home-orci-actions">
                             <a class="btn btn-primary" href="/orci-d-autore">Scopri gli Orci d&#8217;Autore</a>
-                            <a class="tp-text-link" href="/orci-d-autore#dedica">Scrivi una dedica</a>
+                            <a class="tp-text-link" href="/orci-d-autore/dedica">Scrivi una dedica</a>
                         </div>
                     </div>
                     <ul class="tp-home-orci-shelf" aria-label="Alcuni orci della collezione">
@@ -113,7 +113,7 @@
                         <li>
                             <a href="/orci-d-autore#collezione">
                                 <span class="tp-home-orci-niche"><img src="/website_torrepulia_theme/static/src/cinematic/orci/home-musetto-rosso.webp" alt="Orcio con il muso di una renna dal naso rosso" width="600" height="840" loading="lazy"/></span>
-                                <span class="tp-home-orci-name">Musetto rosso</span>
+                                <span class="tp-home-orci-name">Renna sognante</span>
                             </a>
                         </li>
                     </ul>

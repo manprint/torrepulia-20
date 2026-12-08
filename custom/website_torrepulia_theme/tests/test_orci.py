@@ -84,3 +84,47 @@ class TestOrci(HttpCase):
         self.assertNotIn('orci-tavola-512', arch)
         self.assertNotIn('pennellata', arch)
         self.assertIn('data-tp-clip="orci-ramo-ulivo"', arch)
+
+    def test_write_a_dedication_goes_straight_to_the_text_field(self):
+        from odoo.addons.website_torrepulia_theme.models.orci import link_dedication
+        jar = self.env.ref(M + 'orcio_parole_olio')
+        jar.is_published = True
+        response = self.url_open('/orci-d-autore/dedica', allow_redirects=False)
+        self.assertEqual(response.status_code, 302)
+        self.assertTrue(response.headers['Location'].endswith(jar.website_url + '#scrivi-dedica'), response.headers['Location'])
+        jar.is_published = False
+        response = self.url_open('/orci-d-autore/dedica', allow_redirects=False)
+        self.assertTrue(response.headers['Location'].endswith('/orci-d-autore#dedica'))
+        link_dedication(self.env)
+        for url in ('/orci-d-autore', '/'):
+            page = self.env['website.page'].search([('url', '=', url), ('website_id', '=', self.website.id)], limit=1)
+            if not page.view_id:
+                continue
+            arch = page.view_id.arch_db
+            self.assertNotIn('href="#tp-orcio-dedica"', arch)
+            self.assertNotIn('href="/orci-d-autore#dedica"', arch)
+            if url == '/orci-d-autore':
+                self.assertIn('href="/orci-d-autore/dedica"', arch)
+
+    def test_the_reindeer_is_renamed_and_the_heart_photo_refreshed(self):
+        from odoo.addons.website_torrepulia_theme.models.orci import OLD_LINES, OLD_NAMES, refresh_orci_details
+        reindeer = self.env.ref(M + 'orcio_musetto_rosso')
+        reindeer.write({'name': OLD_NAMES['orcio_musetto_rosso'], 'description_sale': OLD_LINES['orcio_musetto_rosso']})
+        heart = self.env.ref(M + 'orcio_filo_amore')
+        heart.image_1920 = False
+        self.website._torrepulia_install_orci()
+        refresh_orci_details(self.env)
+        self.assertEqual(reindeer.name, 'Orcio Renna sognante')
+        self.assertIn('sogna già la notte di Natale', reindeer.description_sale)
+        self.assertTrue(heart.image_1920)
+        # A name the owner chose is kept.
+        reindeer.name = 'Orcio Rudi'
+        self.website._torrepulia_install_orci()
+        self.assertEqual(reindeer.name, 'Orcio Rudi')
+        page = self.env['website.page'].search([('url', '=', '/'), ('website_id', '=', self.website.id)], limit=1)
+        if page.view_id and 'tp-home-orci-name' in page.view_id.arch_db:
+            self.assertNotIn('Musetto rosso', page.view_id.arch_db)
+        for url in ('/orci-d-autore', '/'):
+            page = self.env['website.page'].search([('url', '=', url), ('website_id', '=', self.website.id)], limit=1)
+            self.assertNotIn('amica della nostra', page.view_id.arch_db or '')
+        self.assertNotIn('amica della nostra', heart.description_ecommerce)
