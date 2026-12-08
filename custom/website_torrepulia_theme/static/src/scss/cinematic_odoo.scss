@@ -89,8 +89,8 @@ html:has(.tp-cinematic) .o-website-builder_wrapper {
     .o_wsale_products_grid_table_wrapper .oe_product_image{min-height:240px;}
     /* Odoo's z-index:0 on the details column traps the fixed bar below the identity card and the footer. */
     #product_details{z-index:auto;}
-    #o_wsale_product_cta_section{position:fixed;bottom:0;left:0;right:0;z-index:9;background:white;border-top:1px solid #cbd4ce;padding:12px 22px Max(12px,env(safe-area-inset-bottom));margin:0!important;max-width:none;width:100%;display:flex;flex-direction:row-reverse;gap:12px;align-items:center;}
-    #o_wsale_product_cta_section #o_wsale_cta_wrapper{margin:0!important;flex:1;}
+    #o_wsale_product_cta_section{position:fixed;bottom:0;left:0;right:0;z-index:9;background:white;border-top:1px solid #cbd4ce;padding:12px 22px Max(12px,env(safe-area-inset-bottom));margin:0!important;max-width:none;width:100%;display:flex;flex-direction:column;gap:8px;align-items:stretch;}
+    #o_wsale_product_cta_section #o_wsale_cta_wrapper{margin:0!important;flex:none;width:100%;}
     #o_wsale_product_cta_section .availability_messages:empty{display:none;}
     #o_wsale_product_cta_section #add_to_cart_wrap:not(.d-none){display:grid!important;grid-template-columns:72px minmax(0,1fr);width:100%;gap:8px;}
     #o_wsale_product_cta_section .css_quantity{width:72px;min-width:0;height:50px;}
@@ -102,11 +102,13 @@ html:has(.tp-cinematic) .o-website-builder_wrapper {
     #o_wsale_product_cta_section .o_add_wishlist_dyn{width:44px;height:44px;padding:12px;background:white;}
     #o_wsale_product_cta_section .o_add_wishlist_dyn span{display:none!important;}
     #o_wsale_product_cta_section .o_add_wishlist_dyn i{font-size:18px;margin:0!important;}
-    .mc-sticky-summary{display:block;min-width:74px;flex-shrink:0;font-size:13px;}
+    /* Two lines on phones: format and price above, quantity and a full-width action below. */
+    .mc-sticky-summary{display:flex;order:-1;justify-content:space-between;align-items:baseline;gap:12px;min-width:0;font-size:13px;}
+    .mc-sticky-summary>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
     .mc-sticky-summary .product_price{margin:0!important;}
     .mc-sticky-summary .oe_price{font-size:18px!important;}
     .mc-sticky-summary .text-muted{display:none;}
-    .tp-product-page{padding-bottom:100px;}
+    .tp-product-page{padding-bottom:140px;}
 }}
 @media(prefers-reduced-motion:reduce){.tp-site.tp-cinematic *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
 
