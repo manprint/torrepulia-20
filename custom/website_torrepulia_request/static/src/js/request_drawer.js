@@ -158,7 +158,14 @@ export class RequestDrawer extends Interaction {
         }
         this.total.hidden = !state.products_total_display;
         this.total.textContent = state.products_total_display ? _t('Totale prodotti: %s', state.products_total_display) : '';
-        if (state.products_total_display) this.total.append(this.node('small', _t('Spese di spedizione da definire.')));
+        if (state.products_total_display) {
+            // The shop carrier's cost (free over the threshold), as the checkout counts it; unknown without one.
+            this.total.append(this.node('small', state.shipping_display
+                ? _t('Spedizione: %s', state.shipping_display) : _t('Spese di spedizione da definire.')));
+            if (state.shipping_display && state.estimated_total_display) {
+                this.total.append(this.node('span', _t('Totale: %s', state.estimated_total_display), 'tp-drawer-estimated'));
+            }
+        }
         const free = freeShipping(state);
         this.free.hidden = !free;
         this.freeText.textContent = free ? free.text : '';

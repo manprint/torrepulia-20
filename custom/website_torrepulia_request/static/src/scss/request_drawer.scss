@@ -16,6 +16,7 @@ body.tp-request-drawer-open { overflow: hidden; }
     h3 { font: 400 23px/1.2 Caslon, Georgia, serif; margin: 0 0 12px; }
     p { font: 400 14px/1.6 Manrope, sans-serif; margin: 6px 0; }
     .tp-drawer-warning { color: var(--tp-alert, #8b1e1e); }
+    .tp-drawer-estimated { display: block; margin-top: 8px; font-size: 16px; font-weight: 700; }
     .tp-drawer-free-shipping:not([hidden]) { display: grid; gap: 6px; margin: -8px 0 20px; }
     .tp-drawer-free-shipping p { margin: 0; font-size: 13px; color: var(--tp-olive, #2e493b); }
     .tp-free-shipping-bar { display: block; height: 3px; border-radius: 2px; overflow: hidden; background: var(--tp-pale, #eef2ed); }
