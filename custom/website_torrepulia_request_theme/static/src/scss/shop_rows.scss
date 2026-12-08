@@ -1,0 +1,17 @@
+// Request-only catalogue in the shop rows: price, quantity and "Aggiungi alla richiesta"
+// stacked in the action column, aligned like the rest of the row.
+#wrapwrap .tp-shop-row-action:has(.tp-request-action-row) {
+    width: 17rem;
+    max-width: 100%;
+    justify-items: stretch;
+    text-align: left;
+    .tp-shop-price { justify-self: start; }
+    .tp-request-action-row { gap: 12px !important; }
+    .tp-request-tile-add { min-height: 48px; }
+}
+@media (max-width: 760px) {
+    #wrapwrap .tp-shop-row-action:has(.tp-request-action-row) {
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

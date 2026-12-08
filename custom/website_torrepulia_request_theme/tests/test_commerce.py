@@ -120,3 +120,22 @@ class TestThemeRequestCommerce(HttpCase):
         self.assertEqual(output.count('Nastro configurato QA'), 2)
         self.assertNotIn('143.25', output)
         self.assertNotIn('option-price', output)
+
+    def test_shop_rows_stay_in_request_mode_with_the_request_action(self):
+        website = self.env['website'].search([], limit=1)
+        team = self.env['crm.team'].create({'name': 'Rows team', 'company_id': website.company_id.id})
+        website.write({'torrepulia_theme_enabled': True, 'torrepulia_commercial_mode': 'request',
+                       'torrepulia_request_team_id': team.id, 'torrepulia_request_show_prices': False})
+        if 'torrepulia_campaign_id' in website._fields:
+            website.torrepulia_campaign_id = False
+        product = self.env['product.template'].create({'name': 'Rows QA oil', 'is_published': True,
+            'list_price': 143.25, 'torrepulia_format_name': 'Rows format', 'website_id': website.id})
+        self.assertTrue(website._torrepulia_shop_rows_enabled())
+        shop = self.url_open('/shop').text
+        self.assertIn('tp-shop-rows', shop)
+        self.assertIn('data-tp-request-add-template="%s"' % product.id, shop)
+        self.assertNotIn('143,25', shop)
+        website.torrepulia_commercial_mode = 'shop'
+        shop = self.url_open('/shop').text
+        self.assertIn('tp-shop-rows', shop)
+        self.assertNotIn('data-tp-request-add-template', shop)

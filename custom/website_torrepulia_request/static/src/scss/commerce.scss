@@ -11,7 +11,7 @@
 }
 // The native hover layout assumes a short icon. The request action is a
 // visible text button and must remain in the information area of the card.
-#wrapwrap :is(.oe_product_cart, .format-summary):has(.tp-request-action-row) {
+#wrapwrap :is(.oe_product_cart, .format-summary, .tp-shop-row-action):has(.tp-request-action-row) {
     .o_wsale_product_btn:has(.tp-request-action-row) {
         position: relative !important;
         inset: auto !important;
@@ -78,6 +78,10 @@ body[data-tp-request-mode="1"] #wrapwrap .tp-request-action-row .tp-request-tile
     p { font-family: Manrope, sans-serif; font-size: 14px; line-height: 1.6; margin: 0 0 16px; }
     .tp-confirmation-subtotal { font-weight: 700; }
     .tp-confirmation-note { font-size: 12px; color: var(--tp-muted, #526056); }
+    .tp-confirmation-free-shipping:not([hidden]) { display: grid; gap: 6px; margin: 0 0 16px; }
+    .tp-confirmation-free-shipping p { margin: 0; font-size: 13px; color: var(--tp-olive, #2e493b); }
+    .tp-free-shipping-bar { display: block; height: 3px; border-radius: 2px; overflow: hidden; background: var(--tp-pale, #eef2ed); }
+    .tp-free-shipping-bar > span { display: block; height: 100%; width: 0; background: var(--tp-olive, #2e493b); }
     a, button { font-family: Manrope, sans-serif; min-height: 44px; white-space: normal; }
     &-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 }

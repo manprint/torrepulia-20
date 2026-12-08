@@ -4,6 +4,7 @@ import { patch } from '@web/core/utils/patch';
 import { _t } from '@web/core/l10n/translation';
 import { ReCaptcha } from '@google_recaptcha/js/recaptcha';
 import { RecaptchaForm } from '@google_recaptcha/interactions/recaptcha_form';
+import { freeShipping } from '@website_torrepulia_request/js/request_drawer';
 
 // Keep the native Turnstile data-captcha interaction, when installed. This
 // particular form obtains native reCAPTCHA tokens in its AJAX submit handler;
@@ -189,6 +190,13 @@ export class RequestReview extends Interaction {
         liters.textContent = state.liters_display ? _t('Contenuto complessivo della richiesta: %s', state.liters_display) : '';
         this.el.querySelector('[data-review-delivery-note]').hidden = empty;
         if (compact) this.renderTotals(state, empty);
+        const standalone = this.el.querySelector('[data-review-free-standalone]');
+        if (standalone) {
+            const free = !empty && freeShipping(state);
+            standalone.hidden = !free;
+            standalone.querySelector('[data-review-free-standalone-text]').textContent = free ? free.text : '';
+            standalone.querySelector('[data-review-free-standalone-bar]').style.width = `${free ? free.progress : 0}%`;
+        }
         this.el.querySelector('[data-review-retry]').hidden = !this.store.pending;
         this.setBusy(Boolean(this.busy));
     }
@@ -205,11 +213,10 @@ export class RequestReview extends Interaction {
         set('[data-review-estimated]', state.estimated_total_display);
         totals.querySelector('[data-review-shipping-row]').hidden = !state.shipping_display;
         totals.querySelector('[data-review-estimated-row]').hidden = !state.estimated_total_display;
-        const free = totals.querySelector('[data-review-free-shipping]');
-        free.hidden = !state.free_shipping_gap_display;
-        set('[data-review-free-gap]', state.free_shipping_gap_display
-            ? _t('Ti mancano %s per la spedizione gratuita.', state.free_shipping_gap_display) : '');
-        totals.querySelector('[data-review-free-bar]').style.width = `${state.free_shipping_progress || 0}%`;
+        const free = freeShipping(state);
+        totals.querySelector('[data-review-free-shipping]').hidden = !free;
+        set('[data-review-free-gap]', free ? free.text : '');
+        totals.querySelector('[data-review-free-bar]').style.width = `${free ? free.progress : 0}%`;
         // The shop's shipping sentence would repeat the figures above.
         const note = this.el.querySelector('[data-review-delivery-note]');
         if (note && state.shipping_display) note.hidden = true;

@@ -57,6 +57,10 @@
                     <h2 t-out="'Riepilogo Prenotazione' if campaign_review else 'Riepilogo'"/><div t-if="campaign_review" data-review-compact-lines="" aria-live="polite"/>
                     <p data-review-liters="" hidden="hidden"/>
                     <p data-review-sum="" hidden="hidden"/>
+                    <div t-if="not campaign_review" class="tp-review-free-shipping tp-review-free-standalone" data-review-free-standalone="" hidden="hidden">
+                        <p data-review-free-standalone-text=""/>
+                        <span class="tp-review-free-bar" aria-hidden="true"><span data-review-free-standalone-bar=""/></span>
+                    </div>
                     <!-- Reservation: what the order confirmation will ask, before anyone has to wonder. -->
                     <dl t-if="campaign_review" class="tp-review-totals" data-review-totals="" hidden="hidden">
                         <div><dt>Prodotti</dt><dd data-review-products=""/></div>

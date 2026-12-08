@@ -2,6 +2,15 @@ import { Interaction } from '@web/public/interaction';
 import { registry } from '@web/core/registry';
 import { _t } from '@web/core/l10n/translation';
 
+// "Ti mancano X per la spedizione gratuita" and how far along, or reached; null without a known carrier.
+export function freeShipping(state) {
+    if (!state.lines?.length) return null;
+    if (state.free_shipping_reached) return { text: _t('La spedizione è gratuita.'), progress: 100 };
+    if (!state.free_shipping_gap_display) return null;
+    return { text: _t('Ti mancano %s per la spedizione gratuita.', state.free_shipping_gap_display),
+             progress: state.free_shipping_progress || 0 };
+}
+
 export class RequestDrawer extends Interaction {
     static selector = '#wrapwrap';
 
@@ -30,9 +39,18 @@ export class RequestDrawer extends Interaction {
         const footer = this.node('div', '', 'tp-drawer-footer');
         this.total = this.node('p', '', 'tp-drawer-total');
         this.total.hidden = true;
+        // Free shipping in reach, as the shop cart shows it.
+        this.free = this.node('div', '', 'tp-drawer-free-shipping');
+        this.freeText = this.node('p');
+        const bar = this.node('span', '', 'tp-free-shipping-bar');
+        bar.setAttribute('aria-hidden', 'true');
+        this.freeBar = this.node('span');
+        bar.append(this.freeBar);
+        this.free.append(this.freeText, bar);
+        this.free.hidden = true;
         this.review = this.node('a', _t('Vai al riepilogo'), 'btn btn-primary');
         this.review.href = document.body.dataset.tpRequestSummaryUrl;
-        footer.append(this.total, this.review);
+        footer.append(this.total, this.free, this.review);
         dialog.append(header, this.content, footer);
         this.el.append(dialog);
         const anchors = [...this.el.querySelectorAll('[data-tp-request-header]')];
@@ -141,6 +159,10 @@ export class RequestDrawer extends Interaction {
         this.total.hidden = !state.products_total_display;
         this.total.textContent = state.products_total_display ? _t('Totale prodotti: %s', state.products_total_display) : '';
         if (state.products_total_display) this.total.append(this.node('small', _t('Spese di spedizione da definire.')));
+        const free = freeShipping(state);
+        this.free.hidden = !free;
+        this.freeText.textContent = free ? free.text : '';
+        this.freeBar.style.width = `${free ? free.progress : 0}%`;
     }
 }
 registry.category('public.interactions').add('torrepulia.request.drawer', RequestDrawer);

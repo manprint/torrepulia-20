@@ -193,7 +193,8 @@ class Website(models.Model):
     def _request_review_shipping(self, products_total, currency):
         """Shipping and expected total of the review, as display strings; none without a known carrier.
 
-        Keys: shipping_display, estimated_total_display, free_shipping_gap_display, free_shipping_progress.
+        Keys: shipping_display, estimated_total_display, free_shipping_gap_display, free_shipping_progress,
+        free_shipping_reached.
         The theme bridge reads the shop carrier.
         """
         self.ensure_one()

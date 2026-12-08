@@ -12,47 +12,66 @@
         </div>
         <a t-else="" href="/shop" class="button dark">Scopri i formati disponibili</a>
     </template>
-    <template id="request_formats" name="Formati per la richiesta Torrepulia">
-        <div class="shop-layout" t-if="products">
-            <div class="shop-stage oe_website_sale">
-                <div class="mc-pack-preview" t-foreach="products" t-as="p" t-att-data-preview="p.id" t-att-hidden="p_index != 0">
-                    <t t-call="website_torrepulia_theme.cinematic_pack"/>
-                    <t t-set="ribbon" t-value="ribbons[p.id]"/>
-                    <t t-if="ribbon" t-call="website_sale.product_ribbon" product="p" text_color="ribbon.text_color" bg_color="ribbon.bg_color"/>
-                    <span class="stage-caption">LA REGINA / <t t-out="p.torrepulia_format_detail"/></span>
-                </div>
-            </div>
-            <div class="shop-choice">
-                <!-- Each format opens its own action under it, as in the shop formats of the theme. -->
-                <div class="format-options" aria-label="Formati La Regina">
-                    <div t-foreach="products" t-as="p" class="format-row">
-                        <button type="button" class="format-option" t-att-data-product="p.id" t-att-data-product-url="p.website_url" t-att-aria-expanded="'true' if p_index == 0 else 'false'">
-                            <span class="format-thumb" t-att-data-count="p.torrepulia_unit_count if p.torrepulia_composite else 1" aria-hidden="true"><img t-foreach="range(p.torrepulia_unit_count if p.torrepulia_composite and p.torrepulia_unit_count in [2,6] else 1)" t-as="unit" t-att-src="'/web/image/product.template/%s/image_128' % p.id" alt=""/></span>
-                            <span class="mc-format-details"><strong t-out="p.torrepulia_format_name or p.name"/><small t-out="p.torrepulia_format_detail"/>
-                                <t t-set="ribbon" t-value="ribbons[p.id]"/>
-                                <span t-if="ribbon" class="mc-format-ribbon" t-attf-style="color: #{ribbon.text_color}; background-color: #{ribbon.bg_color};" t-out="ribbon.name"/>
-                                <span class="mc-format-badges"><span t-foreach="p._torrepulia_format_badges(website)" t-as="badge" class="mc-format-badge" t-attf-style="background-color: #{badge['color']}; color: #{badge['text_color']};" t-out="badge['name']"/></span>
-                            </span>
-                            <span t-if="website._torrepulia_request_prices_visible()" class="option-price" t-out="format_amount(prices[p.id]['price_reduce'])"/>
-                        </button>
-                        <div class="format-summary" t-att-data-summary="p.id" t-att-hidden="p_index != 0" role="region">
-                            <p t-if="p.description_sale" class="format-description" t-out="p.description_sale"/>
-                            <t t-set="product" t-value="p"/>
-                            <t t-call="website_torrepulia_request.request_card_controls"/>
-                            <a class="text-link tp-format-details-link" t-att-href="p.website_url">Scegli le opzioni e scopri il prodotto</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <p t-else="">Nessun formato disponibile. <a href="/shop">Scopri il catalogo</a></p>
-    </template>
 
     <!-- Conversion of the reservation or request for GA4 and the Meta Pixel (theme static/src/js/conversions.js). -->
     <template id="review_confirmation_conversion" inherit_id="website_torrepulia_request.review_confirmation" name="Torrepulia: conversione della richiesta">
         <xpath expr="//div[@id='wrap']" position="inside">
             <span hidden="" data-tp-conversion="lead" t-att-data-tp-reference="receipt['reference']"
                   t-att-data-tp-lead-source="'prenotazione' if receipt.get('reservation') else 'richiesta'"/>
+        </xpath>
+    </template>
+    <!-- Request-only catalogue: the theme's rows stay, their action becomes quantity + "Aggiungi alla richiesta". -->
+    <template id="request_shop_rows" inherit_id="website_torrepulia_theme.shop_rows" name="Shop rows for the request">
+        <xpath expr="//p[hasclass('tp-shop-unit-price')]" position="attributes">
+            <attribute name="t-if">not tp_info.get('hide_price') and tp_info.get('base_unit_price') and (not website._torrepulia_request_enabled() or website._torrepulia_request_prices_visible())</attribute>
+        </xpath>
+        <xpath expr="//span[hasclass('tp-shop-price')]" position="attributes">
+            <attribute name="t-if">not tp_info.get('hide_price') and (not website._torrepulia_request_enabled() or website._torrepulia_request_prices_visible())</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('tp-shop-row-action')]/a[1]" position="before">
+            <t t-if="website._torrepulia_request_enabled()" t-call="website_torrepulia_request.request_card_controls" product="p"/>
+        </xpath>
+        <xpath expr="//div[hasclass('tp-shop-row-action')]/a[1]" position="attributes">
+            <attribute name="t-if"/>
+            <attribute name="t-elif">tp_preorder</attribute>
+        </xpath>
+    </template>
+    <!-- Request-only catalogue in the home formats: the theme's rows, the request as the action. -->
+    <template id="request_cinematic_formats" inherit_id="website_torrepulia_theme.cinematic_formats" name="Home formats for the request">
+        <xpath expr="//div[hasclass('mc-pack-preview')]/t[@t-call='website_torrepulia_theme.cinematic_pack']" position="after">
+            <t t-set="tp_ribbon" t-value="website._torrepulia_request_enabled() and website._torrepulia_request_ribbon(p, availability[p.id]['ribbon'])"/>
+            <t t-if="tp_ribbon" t-call="website_sale.product_ribbon" product="p" text_color="tp_ribbon.text_color" bg_color="tp_ribbon.bg_color" ribbon="tp_ribbon"/>
+        </xpath>
+        <xpath expr="//span[hasclass('mc-format-details')]/strong" position="after">
+            <t t-set="tp_ribbon" t-value="website._torrepulia_request_enabled() and website._torrepulia_request_ribbon(p, availability[p.id]['ribbon'])"/>
+            <span t-if="tp_ribbon" class="mc-format-ribbon" t-attf-style="color: #{tp_ribbon.text_color}; background-color: #{tp_ribbon.bg_color};" t-out="tp_ribbon.name"/>
+        </xpath>
+        <xpath expr="//span[hasclass('option-price')]" position="attributes">
+            <attribute name="t-if">not website._torrepulia_request_enabled() or website._torrepulia_request_prices_visible()</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('format-summary')]/t[@t-set='stock']" position="after">
+            <t t-set="tp_request" t-value="website._torrepulia_request_enabled() and not stock['preorder']"/>
+        </xpath>
+        <xpath expr="//div[hasclass('mc-format-stock-message')]" position="attributes">
+            <attribute name="t-if">not tp_request and stock['show_stock'] and stock['remaining'] &lt;= 0 and stock['has_message']</attribute>
+        </xpath>
+        <xpath expr="//t[@t-call='website_torrepulia_theme.cinematic_format_stock']" position="attributes">
+            <attribute name="t-else"/>
+            <attribute name="t-elif">not tp_request</attribute>
+        </xpath>
+        <xpath expr="//a[hasclass('format-link')][1]" position="before">
+            <t t-if="tp_request">
+                <t t-set="product" t-value="p"/>
+                <t t-call="website_torrepulia_request.request_card_controls"/>
+                <a class="text-link tp-format-details-link" t-att-href="p.website_url">Scegli le opzioni e scopri il prodotto</a>
+            </t>
+        </xpath>
+        <xpath expr="//a[hasclass('format-link')][1]" position="attributes">
+            <attribute name="t-if"/>
+            <attribute name="t-elif">stock['preorder']</attribute>
+        </xpath>
+        <xpath expr="//p[hasclass('mc-format-note')]" position="attributes">
+            <attribute name="t-if">not tp_request</attribute>
         </xpath>
     </template>
 </odoo>

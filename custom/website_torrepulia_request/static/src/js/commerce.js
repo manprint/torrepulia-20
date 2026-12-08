@@ -2,6 +2,7 @@ import { Interaction } from '@web/public/interaction';
 import { registry } from '@web/core/registry';
 import { patch } from '@web/core/utils/patch';
 import { _t } from '@web/core/l10n/translation';
+import { freeShipping } from '@website_torrepulia_request/js/request_drawer';
 import { CartService } from '@website_sale/js/cart_service';
 import { ProductPage } from '@website_sale/interactions/product_page';
 
@@ -209,7 +210,25 @@ export class RequestCommerce extends Interaction {
         review.href = document.body.dataset.tpRequestSummaryUrl;
         const retry = doc.createElement('button');
         retry.type = 'button'; retry.className = 'btn btn-outline-secondary'; retry.textContent = _t('Riprova'); retry.hidden = true;
-        actions.append(close, review, retry); aside.append(title, message, subtotal, note, actions);
+        // Free shipping in reach, as the shop cart shows it, read from the request summary.
+        const free = doc.createElement('div'); free.className = 'tp-confirmation-free-shipping'; free.hidden = true;
+        const freeText = doc.createElement('p');
+        const bar = doc.createElement('span'); bar.className = 'tp-free-shipping-bar'; bar.setAttribute('aria-hidden', 'true');
+        const freeBar = doc.createElement('span'); bar.append(freeBar); free.append(freeText, bar);
+        actions.append(close, review, retry); aside.append(title, message, subtotal, free, note, actions);
+        const showFreeShipping = async () => {
+            const ticket = this.freeTicket = (this.freeTicket || 0) + 1;
+            let state;
+            try {
+                const response = await fetch('/torrepulia/request/preview', { credentials: 'same-origin', cache: 'no-store' });
+                state = response.ok && (await response.json()).state;
+            } catch { state = null; }
+            if (!this.active || ticket !== this.freeTicket) return;
+            const value = state && freeShipping(state);
+            free.hidden = !value;
+            freeText.textContent = value ? value.text : '';
+            freeBar.style.width = `${value ? value.progress : 0}%`;
+        };
         this.el.append(aside);
         this.addListener(close, 'click', () => { aside.hidden = true; });
         this.addListener(retry, 'click', async () => {
@@ -231,6 +250,8 @@ export class RequestCommerce extends Interaction {
             subtotal.hidden = !addition?.subtotal_display;
             subtotal.textContent = addition?.subtotal_display ? _t('Subtotale: %s', addition.subtotal_display) : '';
             note.hidden = Boolean(error);
+            free.hidden = true;
+            if (addition && !error) showFreeShipping();
             retry.hidden = !this.store.pending; aside.hidden = false;
         };
         this.registerCleanup(() => aside.remove());

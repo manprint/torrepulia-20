@@ -49,6 +49,14 @@ class Website(models.Model):
         excluded = self.env.context.get('torrepulia_exclude_template_id')
         return products.filtered(lambda product: product.id != excluded) if excluded else products
 
+    def _torrepulia_request_ribbon(self, product, ribbon):
+        """The native ribbon in the request formats, unless a format badge already says the same."""
+        self.ensure_one()
+        if not ribbon:
+            return ribbon
+        badges = {badge['name'].strip().lower() for badge in product._torrepulia_format_badges(self)}
+        return ribbon if (ribbon.name or '').strip().lower() not in badges else ribbon.browse()
+
     def _torrepulia_format_preorder(self, product):
         return self._torrepulia_preorder_product_url(product)
 
@@ -64,13 +72,11 @@ class Website(models.Model):
             'shipping_display': _('Gratuita') if free else format_amount(self.env, cost, currency),
             'estimated_total_display': format_amount(self.env, products_total + cost, currency),
         })
+        if free:
+            shipping['free_shipping_reached'] = True
         if carrier.free_over and not free and carrier.amount > 0:
             shipping.update({
                 'free_shipping_gap_display': format_amount(self.env, carrier.amount - products_total, currency),
                 'free_shipping_progress': min(round(products_total / carrier.amount * 100), 100),
             })
         return shipping
-
-    def _torrepulia_shop_rows_enabled(self):
-        # A request-only catalogue keeps the native tiles with their request controls.
-        return super()._torrepulia_shop_rows_enabled() and not self._torrepulia_request_enabled()

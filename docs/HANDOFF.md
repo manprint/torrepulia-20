@@ -11,6 +11,24 @@ CSS/JS in gzip). Il vecchio indirizzo http://212.227.88.91:10000/ non risponde p
 il dominio del sito `https://torrepulia.it` (Website → Impostazioni → Dominio) e
 `web.base.url` = `https://torrepulia.it` con `web.base.url.freeze` = True.
 
+## 8/12: modalità richiesta allineata al tema (richieste 1.20.0, richieste-tema 1.13.0)
+
+- **Sintomo:** passando il sito in modalità `request` lo shop tornava alla griglia nativa (in produzione
+  impostata a lista: miniature minuscole, colonne sbilanciate) e gli orci rientravano tra i formati; lo
+  snippet rosa della home usava un template a parte (`request_formats`) senza stato del formato né prezzo al
+  litro e con "Consigliato" doppio (nastro nativo + badge).
+- **Ora:** le righe dello shop restano in ogni modalità; in `request` la colonna dell'azione mostra
+  `request_card_controls` (variante, quantità, "Aggiungi alla richiesta"; prezzi nascosti se
+  `torrepulia_request_show_prices` è spento) — template `request_shop_rows`. Lo snippet rosa usa
+  `cinematic_formats` del tema anche in `request` (`request_cinematic_formats`): cambia solo l'azione dei
+  formati non in prenotazione; il nastro nativo compare solo se non ripete un badge
+  (`_torrepulia_request_ribbon`). `request_formats` eliminato; `request_promoted` resta.
+- **Spedizione gratuita** (come nel carrello normale): barra e "Ti mancano X…" / "La spedizione è gratuita."
+  nel cassetto "La tua richiesta", nel pannello "Aggiunto alla richiesta" (legge `/torrepulia/request/preview`)
+  e nel riepilogo della richiesta (il riepilogo della prenotazione l'aveva già). Helper JS `freeShipping` in
+  `request_drawer.js`; lato server `free_shipping_reached` in `_request_review_shipping`.
+- Locale: provato in `request` e riportato in `hybrid` (scelta dell'utente).
+
 ## 25/10 sera: SEO e monitoraggio (tema 3.27.0-3.28.0)
 
 - **/llms.txt** (nativo in Odoo 20, campo `website.llms_txt`, Impostazioni → "Edit llms.txt"): la
@@ -875,8 +893,8 @@ compressi (gzip: 166 KB e 607 KB): verificare la compressione del proxy in produ
   della fascia. Vuoti = testo predefinito con l'anno di apertura della campagna.
 - Prezzo al litro: impostazione "Prezzo di riferimento" del sito + quantità e unità L su
   ogni variante (5 L latta e Bag in Box, 3 L le 6 bottiglie).
-- "Acquista" nelle righe apre la scheda prodotto (la filtrazione si sceglie lì). In
-  modalità `request` lo shop torna alla griglia nativa (`_torrepulia_shop_rows_enabled`).
+- "Acquista" nelle righe apre la scheda prodotto (la filtrazione si sceglie lì). Dall'8/12 anche in
+  modalità `request` lo shop resta a righe (vedi sezione 8/12, modalità richiesta).
 - Campagna chiusa + prodotto esaurito: nessuna richiesta possibile (scelta attuale);
   restano "Avvisami" nativo e il messaggio di esaurimento del prodotto.
 - Locale: l'utente ha chiuso la campagna "Nuovo raccolto" il 22/10 per prova.
