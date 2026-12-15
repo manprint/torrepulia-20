@@ -60,5 +60,20 @@
             <field name="auto_delete" eval="True"/>
             <field name="body_html" type="html"><div><t t-out="object._torrepulia_review_html()"/></div></field>
         </record>
+        <!-- Replaces Odoo's "Shipping: Send by Email" on the Torrepulia site (models/stock_picking.py):
+             sent when a delivery is validated, if Inventory's "Email Confirmation" is on. -->
+        <record id="mail_picking_shipped" model="mail.template">
+            <field name="name">Torrepulia: ordine spedito</field>
+            <field name="model_id" ref="stock.model_stock_picking"/>
+            <field name="subject">Il tuo ordine {{ object.sale_id.name or object.origin or object.name }} è partito</field>
+            <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+            <field name="partner_to">{{ object._torrepulia_recipient().id }}</field>
+            <field name="use_default_to" eval="False"/>
+            <field name="lang">{{ object._torrepulia_recipient().lang }}</field>
+            <field name="description">Inviata al cliente del sito Torrepulia quando la consegna è convalidata, se l'email di conferma è attiva in Inventario</field>
+            <field name="email_layout_xmlid">website_torrepulia_theme.mail_layout_bare</field>
+            <field name="auto_delete" eval="True"/>
+            <field name="body_html" type="html"><div><t t-out="object._torrepulia_shipped_html()"/></div></field>
+        </record>
     </data>
 </odoo>

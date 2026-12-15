@@ -581,6 +581,23 @@ elementi, backup `before_copy_2510_*`, rieseguibile. Decisioni dell'utente, valg
   ordine confermato. Un solo corpo `mail_order_confirmation_body` con `kind`; `message_post_with_source`
   sostituisce la cornice "light" che Odoo forza con `mail_layout_bare`. Conferma manuale dopo il bonifico:
   Odoo non invia email, usare "Invia per email" sull'ordine confermato.
+- **Email di spedizione (tema 3.60.0, 15/12):** alla convalida della consegna, se in Inventario →
+  Impostazioni è attiva "Email di conferma", sul sito Torrepulia il modello nativo "Shipping: Send by
+  Email" diventa `mail_picking_shipped` ("Il tuo ordine … è partito", stessa cornice delle email
+  d'ordine, niente prezzi né PDF). Lo scambio avviene in `stock.picking.message_post_with_source`
+  (`models/stock_picking.py`): gli altri siti e un modello scelto a mano restano come sono. Le
+  spedizioni partono con un corriere privato tramite Packlink, che dà solo il riferimento
+  (IT2026COM…, 19 caratteri) senza un link che lo contenga: il cliente lo inserisce su packlink.it,
+  "Traccia la spedizione". Il codice va in "Riferimento di tracciamento" **prima** di convalidare;
+  l'email lo mostra in evidenza con il testo "Come seguire la spedizione"
+  (`delivery.carrier.torrepulia_tracking_note`) e il pulsante "Vai al tracciamento" verso il
+  "Link di tracciamento" del metodo di spedizione (con `<shipmenttrackingnumber>` diventa "Segui la
+  spedizione", link diretto). Consegna senza metodo di spedizione (ordine da backend): vale quello
+  del checkout (`_torrepulia_shipping_carrier`). Senza codice: pulsante "Vedi il tuo ordine".
+  Da configurare dall'utente: link `https://www.packlink.it/` e testo sul metodo di spedizione.
+  In fondo "Quando l'avrai assaggiato": pulsante Google (`torrepulia_google_review_url`) e
+  "Recensisci sul sito" per formato (se le recensioni prodotto sono attive), come l'email di recensione.
+  Il tema ora dipende da `stock_delivery` (già installato in automatico). Test: `tests/test_shipping_email.py`.
 - **Pagina intermedia del bonifico (tema 3.26.0):** `/payment/status` resta (in Odoo 20 e' lei che avvia
   l'elaborazione asincrona della transazione: saltarla vorrebbe dire rifare blocchi ed elaborazione del
   core), ma per il bonifico sugli ordini Torrepulia dice "Stiamo registrando la tua conferma d'ordine";
@@ -907,7 +924,9 @@ compressi (gzip: 166 KB e 607 KB): verificare la compressione del proxy in produ
 - Stack locale: container `torrepulia-20-local-dev-odoo-1` (repo montato in
   `/mnt/torrepulia`, sola lettura per l'utente del container) e `...-db-1`.
   Database: `torrepulia_cinematic_install` (sito locale, porta 8069) e
-  `torrepulia_request_test` (test). Il server serve di default `odoo_dev`.
+  `torrepulia_request_test` (test). Dal 15/12 `odoo_dev` è cancellato e il config locale ha
+  `db_name = torrepulia_cinematic_install`: a localhost compare solo il sito (non usare `dbfilter`:
+  rompe i test HTTP anche con `--db-filter` da riga di comando; i test con `-d` funzionano).
 - Test Odoo (147 al 25/10):
   `docker exec torrepulia-20-local-dev-odoo-1 bash -c 'odoo --db_host "$HOST" --db_user "$USER" --db_password "$PASSWORD" -d torrepulia_request_test -u website_torrepulia_theme,website_torrepulia_request,website_torrepulia_request_theme,website_torrepulia_request_campaign --stop-after-init --http-port=8079 --max-cron-threads=0 --test-enable --test-tags=/website_torrepulia_theme,/website_torrepulia_request,/website_torrepulia_request_theme,/website_torrepulia_request_campaign --log-level=test'`
 - Test JS (48): `MSYS_NO_PATHCONV=1 docker exec -w /mnt/torrepulia/custom torrepulia-20-local-dev-odoo-1 bash -c 'node --test website_torrepulia_request*/tests/*.mjs'`

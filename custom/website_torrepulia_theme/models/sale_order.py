@@ -10,6 +10,23 @@ from odoo.tools import format_amount, format_date
 BARE_LAYOUT = 'website_torrepulia_theme.mail_layout_bare'
 
 
+def mail_frame(website, company, portal_path):
+    """Links and company lines shared by every Torrepulia email (header, buttons, footer)."""
+    base_url = website.get_base_url()
+    partner = company.partner_id
+    vat = (company.vat or '').replace(' ', '')
+    return {
+        'portal_url': base_url + (portal_path or '/my'),
+        'base_url': base_url,
+        'logo_url': '%s/web/image/website/%s/logo/240x120' % (base_url, website.id),
+        'company': {
+            'name': company.name, 'phone': company.phone,
+            'address': ' · '.join(filter(None, [partner.street, ' '.join(filter(None, [partner.zip, partner.city]))])),
+            'vat': vat[2:] if len(vat) > 2 and vat[:2].isalpha() else vat,
+        },
+    }
+
+
 class SaleOrder(models.Model):
     _inherit = 'sale.order'
 
@@ -129,20 +146,7 @@ class SaleOrder(models.Model):
     def _torrepulia_mail_frame(self):
         """Links and company lines shared by every Torrepulia order email (header, buttons, footer)."""
         self.ensure_one()
-        website = self._torrepulia_website()
-        base_url = website.get_base_url()
-        partner = self.company_id.partner_id
-        vat = (self.company_id.vat or '').replace(' ', '')
-        return {
-            'portal_url': base_url + self.get_portal_url(),
-            'base_url': base_url,
-            'logo_url': '%s/web/image/website/%s/logo/240x120' % (base_url, website.id),
-            'company': {
-                'name': self.company_id.name, 'phone': self.company_id.phone,
-                'address': ' · '.join(filter(None, [partner.street, ' '.join(filter(None, [partner.zip, partner.city]))])),
-                'vat': vat[2:] if len(vat) > 2 and vat[:2].isalpha() else vat,
-            },
-        }
+        return mail_frame(self._torrepulia_website(), self.company_id, self.get_portal_url())
 
     def _torrepulia_confirmation_html(self):
         return self._torrepulia_order_html('confirmation')

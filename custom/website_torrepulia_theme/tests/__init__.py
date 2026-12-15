@@ -11,3 +11,4 @@ from . import test_order_confirmation
 from . import test_reviews
 from . import test_guides
 from . import test_orci
+from . import test_shipping_email
