@@ -609,6 +609,15 @@ elementi, backup `before_copy_2510_*`, rieseguibile. Decisioni dell'utente, valg
   "Scegli la password" porta, se c'è una conferma d'ordine da pagare senza via, a `/my/account` e poi
   all'ordine; con l'indirizzo, direttamente all'ordine; senza ordini, a `/my`. Le pagine
   `/web/signup` e `/my/account` restano quelle di Odoo (non rifinite nel tema).
+- **Quinta guida "Polifenoli dell'olio extravergine: cosa sono e dove si trovano"** (tema 3.62.0,
+  19/12; `docs/source/guida-polifenoli.html`, xmlid `blog_post_polyphenols_guide`), creata **non
+  pubblicata** per la rilettura dell'utente. Su richiesta dell'utente niente legge né salute (sembrava
+  che non fossimo a norma): solo il nostro numero, 505 mg/kg di polifenoli totali, con il rapporto di
+  prova, e il minimo DOP Dauno (100 mg/kg); i metodi di misura spiegati senza giudicare il nostro. Fonti
+  verificate su PubMed/Crossref: Servili 2004, Pérez-Jiménez 2010, Lucci 2020 (raffinazione),
+  Rotondi 2021 (attesa prima della molitura), Olmo-Cunillera 2021 (gramolatura), Lozano-Castellón
+  2020 (padella), Pisa 2026. Nuovo segnaposto `__PERANZANA_GUIDE_URL__` in `guide_content`.
+  Nota: la guida alla conservazione chiama i polifenoli «antiossidanti naturali» (da rivedere con l'utente).
 - **Pagina intermedia del bonifico (tema 3.26.0):** `/payment/status` resta (in Odoo 20 e' lei che avvia
   l'elaborazione asincrona della transazione: saltarla vorrebbe dire rifare blocchi ed elaborazione del
   core), ma per il bonifico sugli ordini Torrepulia dice "Stiamo registrando la tua conferma d'ordine";

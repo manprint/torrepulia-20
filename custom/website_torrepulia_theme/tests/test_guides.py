@@ -247,3 +247,28 @@ class TestGuides(TransactionCase):
         self.assertTrue(post.website_meta_title.startswith('Olio nuovo 2026: quanto costa'))
         self.assertLessEqual(len(post.website_meta_title), 60)
         self.assertEqual(post.website_meta_description, 'Scritta dal gestore')
+
+    def test_polyphenols_guide_is_a_draft_with_its_links_and_no_health_claim(self):
+        from ..models.guides import NEW_OIL_GUIDE, PERANZANA_GUIDE, POLYPHENOLS_GUIDE
+        website = self.env['website'].search([], limit=1)
+        website.torrepulia_theme_enabled = True
+        for guide in (STORAGE_GUIDE, NEW_OIL_GUIDE, PERANZANA_GUIDE, POLYPHENOLS_GUIDE):
+            existing = self.env['ir.model.data'].search([('module', '=', 'website_torrepulia_theme'), ('name', '=', guide['xmlid'])])
+            self.env['blog.post'].browse(existing.mapped('res_id')).unlink()
+            existing.unlink()
+        others = self.env['blog.post'].browse([create_guide(self.env, guide).res_id
+                                               for guide in (STORAGE_GUIDE, NEW_OIL_GUIDE, PERANZANA_GUIDE)])
+        others.is_published = True
+        post = self.env['blog.post'].browse(create_guide(self.env, POLYPHENOLS_GUIDE).res_id)
+        self.assertFalse(post.is_published)
+        for other in others:
+            self.assertIn('href="%s"' % other.website_url, post.content)
+        self.assertNotIn('__', post.content)
+        self.assertIn('505 mg/kg', post.content)
+        # Only our measured number: no law, no health talk.
+        for word in ('salute', '432/2012', 'legge', '5 mg di idrossitirosolo'):
+            self.assertNotIn(word, post.content)
+        self.assertNotIn('stress ossidativo', post.content)
+        self.assertNotIn('antiossidant', post.content.lower())
+        self.assertLessEqual(len(POLYPHENOLS_GUIDE['meta_title']), 60)
+        self.assertLessEqual(len(POLYPHENOLS_GUIDE['meta_description']), 160)

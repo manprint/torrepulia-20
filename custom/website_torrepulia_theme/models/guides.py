@@ -68,6 +68,22 @@ PERANZANA_GUIDE = {
     'cover': '/website_torrepulia_theme/static/src/cinematic/owner/orizzonte-tavoliere-1920.webp',
 }
 
+# Fifth guide, 19/12: "polifenoli" is searched all year, highest in winter (Google Trends); "cosa sono",
+# "dove si trovano" and "polifenoli olio di oliva" are rising. Owner, 19/12: only our measured number,
+# no law and no health talk.
+POLYPHENOLS_GUIDE = {
+    'xmlid': 'blog_post_polyphenols_guide',
+    'source': 'guida-polifenoli.html',
+    'name': "Polifenoli dell'olio extravergine: cosa sono e dove si trovano",
+    'subtitle': "Da cosa dipende quanti ne ha un olio, come si riconoscono all'assaggio e come leggere il numero in etichetta.",
+    'meta_title': "Polifenoli: cosa sono e quanti ne ha l'olio extravergine",
+    'meta_description': ("Cosa sono i polifenoli, dove si trovano e perché l'extravergine ne ha tanti: raccolta, "
+                         "molitura, assaggio e come leggere il numero in etichetta."),
+    'tag': "Conoscere l'olio",
+    'cover': '/website_torrepulia_theme/static/src/cinematic/owner/chioma-carica-1600.webp',
+}
+
+
 # The new oil guide, 5/11: "quanto costa l'olio nuovo quest'anno" has impressions and no clicks, the price
 # goes first in what Google shows. Replaced only while the post still has the first values.
 NEW_OIL_FIRST_META = {
@@ -92,7 +108,8 @@ def guide_content(env, website, source):
              '__RESERVATION_URL__': reservation.url or '/shop',
              '__STORAGE_GUIDE_URL__': published_guide_url(env, STORAGE_GUIDE) or '/blog',
              '__FILTER_GUIDE_URL__': published_guide_url(env, FILTER_GUIDE) or '/blog',
-             '__NEW_OIL_GUIDE_URL__': published_guide_url(env, NEW_OIL_GUIDE) or '/blog'}
+             '__NEW_OIL_GUIDE_URL__': published_guide_url(env, NEW_OIL_GUIDE) or '/blog',
+             '__PERANZANA_GUIDE_URL__': published_guide_url(env, PERANZANA_GUIDE) or '/blog'}
     for token, url in links.items():
         text = text.replace(token, url)
     return text
