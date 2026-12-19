@@ -39,6 +39,8 @@ class RequestReview(RequestCommerce):
         response.headers['Cache-Control'] = 'private, no-store, max-age=0'
         response.headers['Vary'] = 'Cookie'
         response.headers['Referrer-Policy'] = 'same-origin'
+        # The visitor's own request: nothing for search results (Search Console found it, 19/12).
+        response.headers['X-Robots-Tag'] = 'noindex'
         return response
 
     @http.route()

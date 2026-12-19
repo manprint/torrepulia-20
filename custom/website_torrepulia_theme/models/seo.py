@@ -50,6 +50,11 @@ OLD_PAGES = {
 }
 
 
+# The launch title of the home, 19/12 replaced: "olio torremaggiore" and "olio peranzana torremaggiore"
+# are the queries that click, and the home sat at position 10 without the town in its title.
+FIRST_HOME_TITLE = 'Torrepulia | Olio extravergine Peranzana della famiglia Leone'
+
+
 def _set_meta(record, field, value, replaceable=()):
     """Write a translated SEO field in every language where it is still empty or a default."""
     for code, _name in record.env['res.lang'].get_installed():
@@ -64,20 +69,32 @@ class Website(models.Model):
 
     torrepulia_meta_pixel_id = fields.Char('Meta Pixel', help='Loaded only after consent in the cookie bar.')
 
-    def _torrepulia_launch_seo(self):
-        """Home and shop metadata, share image, indexed home, consent bar, 301s from the old site."""
+    def _torrepulia_home_seed(self):
+        """The home's entry in data/pages.xml and the page Odoo serves at "/"."""
         self.ensure_one()
         with file_open(MODULE + '/data/pages.xml', 'rb') as source:
             home = etree.parse(source).getroot().find('page[@key="home"]')
-        # The page Odoo serves at "/" (as in website.page._get_page_info): url is translated,
-        # so look it up in the website language; a website page wins over a generic one.
+        # As in website.page._get_page_info: url is translated, so look it up in the website
+        # language; a website page wins over a generic one.
         pages = self.env['website.page'].with_context(lang=self.default_lang_id.code or 'en_US')
         page = pages.browse(list(pages._search(Domain('url', '=ilike', '/') & self.website_domain(),
                                                order='website_id asc', limit=1)))
+        return home, page
+
+    def _torrepulia_refresh_home_title(self):
+        """The new home title, only where the launch title is still there (the owner's own stays)."""
+        home, page = self._torrepulia_home_seed()
+        if page:
+            _set_meta(page.view_id, 'website_meta_title', home.get('title'), (FIRST_HOME_TITLE,))
+
+    def _torrepulia_launch_seo(self):
+        """Home and shop metadata, share image, indexed home, consent bar, 301s from the old site."""
+        self.ensure_one()
+        home, page = self._torrepulia_home_seed()
         if page:
             # A home without index would keep the whole site out of search results.
             page.website_indexed = True
-            _set_meta(page.view_id, 'website_meta_title', home.get('title'))
+            _set_meta(page.view_id, 'website_meta_title', home.get('title'), (FIRST_HOME_TITLE,))
             _set_meta(page.view_id, 'website_meta_description', home.get('description'), DEFAULT_DESCRIPTIONS)
 
         # /shop takes its title from the view name ("Products"): set it on this website's copy.

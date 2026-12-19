@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <pages>
-    <page key="home" url="/" title="Torrepulia | Olio extravergine Peranzana della famiglia Leone" description="La Regina, olio extravergine monovarietale Peranzana da Torremaggiore. Scopri la famiglia Leone e scegli il tuo formato.">
+    <page key="home" url="/" title="Olio extravergine Peranzana di Torremaggiore | Torrepulia" description="La Regina, olio extravergine monovarietale Peranzana da Torremaggiore. Scopri la famiglia Leone e scegli il tuo formato.">
         <snippet ref="s_cinematic_0"/>
         <snippet ref="s_cinematic_1"/>
         <snippet ref="s_cinematic_2"/>

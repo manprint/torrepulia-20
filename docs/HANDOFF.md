@@ -618,6 +618,15 @@ elementi, backup `before_copy_2510_*`, rieseguibile. Decisioni dell'utente, valg
   Rotondi 2021 (attesa prima della molitura), Olmo-Cunillera 2021 (gramolatura), Lozano-Castellón
   2020 (padella), Pisa 2026. Nuovo segnaposto `__PERANZANA_GUIDE_URL__` in `guide_content`.
   Nota: la guida alla conservazione chiama i polifenoli «antiossidanti naturali» (da rivedere con l'utente).
+- **Analisi del 19/12 e ritocchi SEO (tema 3.63.0):** export Search Console e GA4 dell'utente in
+  `../report2026_11` (vedi memoria). Su Google "olio torremaggiore" e "olio peranzana torremaggiore"
+  erano in posizione ~10: il titolo della home diventa "Olio extravergine Peranzana di Torremaggiore |
+  Torrepulia" (`data/pages.xml`; la migrazione sostituisce solo il titolo del lancio,
+  `FIRST_HOME_TITLE` in `models/seo.py`). Il feed Atom del blog esce dalla sitemap (robots.txt di Odoo
+  lo blocca: `controllers/blog.py`); le pagine private della richiesta (`/la-tua-richiesta`, conferma)
+  rispondono con `X-Robots-Tag: noindex` (`_private_page`: il layout di Odoo ricalcola `no_index`). Restano da vedere con l'utente
+  gli elenchi "404" e "scansionata ma non indicizzata" di Search Console. Proposte non ancora decise:
+  social con UTM, mail ai clienti a gennaio, recensioni Google, spedizioni UE, eventi GA4.
 - **Pagina intermedia del bonifico (tema 3.26.0):** `/payment/status` resta (in Odoo 20 e' lei che avvia
   l'elaborazione asincrona della transazione: saltarla vorrebbe dire rifare blocchi ed elaborazione del
   core), ma per il bonifico sugli ordini Torrepulia dice "Stiamo registrando la tua conferma d'ordine";

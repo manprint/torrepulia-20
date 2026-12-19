@@ -40,7 +40,7 @@ class TestLaunchSeo(HttpCase):
         self.website._torrepulia_launch_seo()
         home = self.url_open('/').text
         self.assertNotIn('name="robots" content="noindex"', home)
-        self.assertIn('Olio extravergine Peranzana della famiglia Leone</title>', home)
+        self.assertIn('<title>Olio extravergine Peranzana di Torremaggiore | Torrepulia</title>', home)
         self.assertNotIn('This is the homepage of the website', home)
         self.assertTrue(self.website.social_default_image)
         shop = self.url_open('/shop').text
@@ -146,6 +146,23 @@ class TestLaunchSeo(HttpCase):
         sitemap = self.url_open('/sitemap.xml').text
         self.assertIn(bottles.website_url, sitemap)
         self.assertNotIn(tins.website_url, sitemap)
+
+    def test_blog_feed_stays_out_of_the_sitemap_that_robots_blocks(self):
+        blog = self.env['blog.blog'].create({'name': 'Blog di prova', 'website_id': self.website.id})
+        self.env['ir.attachment'].search([('url', '=like', '/sitemap%')]).unlink()
+        sitemap = self.url_open('/sitemap.xml').text
+        self.assertIn('/blog/blog-di-prova-%s' % blog.id, sitemap)
+        self.assertNotIn('/feed', sitemap)
+        self.assertEqual(self.url_open('/blog/blog-di-prova-%s/feed' % blog.id).status_code, 200)
+
+    def test_home_title_names_the_town_and_keeps_the_owner_title(self):
+        homes = self.env['website.page'].search([('url', '=', '/')])
+        homes.view_id.website_meta_title = 'Torrepulia | Olio extravergine Peranzana della famiglia Leone'
+        self.website._torrepulia_refresh_home_title()
+        self.assertIn('<title>Olio extravergine Peranzana di Torremaggiore | Torrepulia</title>', self.url_open('/').text)
+        homes.view_id.website_meta_title = 'Scritto dal gestore'
+        self.website._torrepulia_refresh_home_title()
+        self.assertIn('<title>Scritto dal gestore</title>', self.url_open('/').text)
 
     def test_product_addresses_leave_out_the_internal_reference(self):
         self.env['website.rewrite'].search([('name', '=like', 'torrepulia.it precedente%')]).unlink()

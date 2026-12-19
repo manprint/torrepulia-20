@@ -236,7 +236,9 @@ class TestCommerceHttp(HttpCase):
             'combination': [], 'add_qty': 2})['result']
         self.assertEqual(preview['lines'][0]['price_display'],
                          format_amount(self.env, native['price'], self.site.currency_id))
-        self.assertEqual(self.url_open('/la-tua-richiesta').status_code, 200)
+        summary = self.url_open('/la-tua-richiesta')
+        self.assertEqual(summary.status_code, 200)
+        self.assertEqual(summary.headers.get('X-Robots-Tag'), 'noindex')
         self.assertEqual(self.url_open('/shop/cart', allow_redirects=False).status_code, 303)
         self.assertEqual(self.env['sale.order'].search_count([]), orders)
         # The disabled website delivers the original native template and actions.
