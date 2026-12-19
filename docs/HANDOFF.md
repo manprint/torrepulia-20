@@ -598,6 +598,17 @@ elementi, backup `before_copy_2510_*`, rieseguibile. Decisioni dell'utente, valg
   In fondo "Quando l'avrai assaggiato": pulsante Google (`torrepulia_google_review_url`) e
   "Recensisci sul sito" per formato (se le recensioni prodotto sono attive), come l'email di recensione.
   Il tema ora dipende da `stock_delivery` (già installato in automatico). Test: `tests/test_shipping_email.py`.
+- **Indirizzo completo nella richiesta (richieste 1.22.0, 19/12):** anche il form di richiesta del
+  negozio chiede via, CAP, città e provincia (prima solo "CAP o Città", e il preventivo partiva senza
+  via: il cliente dal link del preventivo non può modificarla). Stesso percorso della prenotazione:
+  l'indirizzo va sull'opportunità e "Nuovo preventivo" lo copia sul cliente. Il server accetta
+  ancora `delivery_area` (pagine vecchie in cache) ma non obbliga l'indirizzo: è obbligatorio nel form.
+- **Invito all'area clienti (tema 3.61.0, 19/12):** "Concedi accesso al portale" sul contatto invia
+  `mail_portal_invite` ("Il tuo accesso a Torrepulia", cornice delle email d'ordine) al posto di
+  "New Portal User Invite" (`portal.wizard.user._send_email`, `models/portal_invite.py`). Il link
+  "Scegli la password" porta, se c'è una conferma d'ordine da pagare senza via, a `/my/account` e poi
+  all'ordine; con l'indirizzo, direttamente all'ordine; senza ordini, a `/my`. Le pagine
+  `/web/signup` e `/my/account` restano quelle di Odoo (non rifinite nel tema).
 - **Pagina intermedia del bonifico (tema 3.26.0):** `/payment/status` resta (in Odoo 20 e' lei che avvia
   l'elaborazione asincrona della transazione: saltarla vorrebbe dire rifare blocchi ed elaborazione del
   core), ma per il bonifico sugli ordini Torrepulia dice "Stiamo registrando la tua conferma d'ordine";

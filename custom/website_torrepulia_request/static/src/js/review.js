@@ -309,7 +309,7 @@ export class RequestReview extends Interaction {
         }
         if (!this.attempt.pending && !this.form.reportValidity()) return;
         const contact = Object.fromEntries(['contact_name', 'email', 'phone', 'notes', 'delivery_area'].map(name => [name, this.form.elements.namedItem(name)?.value || '']));
-        // The reservation form asks for the shipping address; the request form does not have these fields.
+        // The shipping address (both forms; an older page may still lack it).
         for (const name of ['street', 'zip', 'city', 'state_code']) {
             const input = this.form.elements.namedItem(name);
             if (input) contact[name] = input.value || '';

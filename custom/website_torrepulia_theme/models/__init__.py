@@ -9,4 +9,5 @@ from . import product_feed
 from . import sale_order
 from . import reviews
 from . import stock_picking
+from . import portal_invite
 from . import orci

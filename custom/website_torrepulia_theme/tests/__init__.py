@@ -12,3 +12,4 @@ from . import test_reviews
 from . import test_guides
 from . import test_orci
 from . import test_shipping_email
+from . import test_portal_invite

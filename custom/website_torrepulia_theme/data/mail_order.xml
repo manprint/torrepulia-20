@@ -75,5 +75,18 @@
             <field name="auto_delete" eval="True"/>
             <field name="body_html" type="html"><div><t t-out="object._torrepulia_shipped_html()"/></div></field>
         </record>
+        <!-- Replaces Odoo's "New Portal User Invite" for the Torrepulia company (models/portal_invite.py):
+             sent by "Grant portal access" on a contact. No frame: the body is a complete page. -->
+        <record id="mail_portal_invite" model="mail.template">
+            <field name="name">Torrepulia: invito all'area clienti</field>
+            <field name="model_id" ref="base.model_res_users"/>
+            <field name="subject">Il tuo accesso a {{ object._torrepulia_invite_website().name or object.company_id.name }}</field>
+            <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+            <field name="email_to">{{ object.email_formatted }}</field>
+            <field name="lang">{{ object.lang }}</field>
+            <field name="description">Inviata al cliente del sito Torrepulia con "Concedi accesso al portale"</field>
+            <field name="auto_delete" eval="True"/>
+            <field name="body_html" type="html"><div><t t-out="object._torrepulia_invite_html()"/></div></field>
+        </record>
     </data>
 </odoo>

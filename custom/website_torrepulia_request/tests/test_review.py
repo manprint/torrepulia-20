@@ -28,8 +28,23 @@ class TestRequestReview(HttpCase):
         self.assertIn(expected, record.opportunity_id.description)
         self.assertEqual(self.send(payload).json()['reference'], response.json()['reference'])
         self.assertEqual(record.notes.count(expected), 1)
+
+    def test_request_form_asks_the_full_address_for_the_quotation(self):
         page = html.fromstring(self.url_open('/la-tua-richiesta').content)
-        self.assertTrue(page.xpath('//input[@name="delivery_area" and not(@required)]'))
+        # "CAP o Città" was not enough to ship: the request asks the address as the reservation does.
+        self.assertFalse(page.xpath('//input[@name="delivery_area"]'))
+        for name in ('street', 'zip', 'city'):
+            self.assertTrue(page.xpath('//input[@name="%s" and @required]' % name), name)
+        self.assertTrue(page.xpath('//select[@name="state_code" and @required]/option[@value="FG"]'))
+        state = self.add()
+        rejected = self.send(dict(self.payload(state), street='Via Roma 12', zip='710', city='Torremaggiore', state_code='FG'))
+        self.assertEqual(rejected.status_code, 422)
+        self.assertEqual(rejected.json()['fields'], ['zip'])
+        response = self.send(dict(self.payload(state), street='Via Roma 12', zip='71017', city='Torremaggiore', state_code='fg'))
+        self.assertEqual(response.status_code, 200, response.text)
+        lead = self.env['torrepulia.request'].search([('selection_id', '=', state['selection_id'])]).opportunity_id
+        self.assertEqual((lead.street, lead.zip, lead.city, lead.state_id.code, lead.country_id.code),
+                         ('Via Roma 12', '71017', 'Torremaggiore', 'FG', 'IT'))
 
     def test_embedded_form_is_private_and_uses_shared_submission(self):
         response = self.url_open('/torrepulia/request/form')
