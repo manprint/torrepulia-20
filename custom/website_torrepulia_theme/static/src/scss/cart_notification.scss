@@ -39,7 +39,10 @@ body:has(> #wrapwrap.tp-site) [name="o_cart_notification_container"] {
         padding: 4px 6px;
         border-radius: 11px;
         background: var(--tp-olive, #2e493b) !important;
-        color: #fff;
+        // Odoo's badge colour wins over a plain rule: the number stayed dark on the olive.
+        color: #fff !important;
+        border: 2px solid var(--tp-paper, #fcfbf9);
+        line-height: 1;
         font-size: .75rem;
         font-weight: 600;
     }
