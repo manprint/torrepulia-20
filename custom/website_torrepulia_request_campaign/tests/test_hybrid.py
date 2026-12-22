@@ -176,8 +176,11 @@ class TestHybridMode(HttpCase):
 
     def test_checkout_speaks_the_theme_language(self):
         self.cart_add(self.stock)
-        cart = self.url_open('/shop/cart').text
-        self.assertNotIn('quick_reorder_button', cart)
+        cart = html.fromstring(self.url_open('/shop/cart').content)
+        # Hidden, but in the page: Odoo's cart script clicks it after every change.
+        reorder = cart.xpath('//button[@id="quick_reorder_button"]/ancestor::div[1]')
+        self.assertTrue(reorder)
+        self.assertIn('d-none', reorder[0].get('class'))
         address = html.fromstring(self.url_open('/shop/address').content)
         self.assertEqual(address.xpath('string(//label[@for="o_name"])').strip(), 'Nome e cognome')
 

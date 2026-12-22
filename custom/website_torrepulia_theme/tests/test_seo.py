@@ -204,6 +204,8 @@ class TestLaunchSeo(HttpCase):
         cart = self.url_open('/shop/cart').text
         self.assertIn('Ti mancano', cart)
         self.assertIn('width: 61%', cart)
+        # Quick reorder hidden but present: Odoo's script clicks it after a removal (22/12).
+        self.assertRegex(cart, r'<div class="ms-3 border-start ps-2 d-none">\s*<span[^>]*>\s*<button\s+id="quick_reorder_button"')
         add()
         cart = self.url_open('/shop/cart').text
         self.assertNotIn('Ti mancano', cart)

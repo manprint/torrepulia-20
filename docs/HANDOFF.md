@@ -1012,3 +1012,6 @@ compressi (gzip: 166 KB e 607 KB): verificare la compressione del proxy in produ
   legati al sito Torrepulia (`_torrepulia_scope_navigation`).
 - In Git Bash gli heredoc con apici e caratteri speciali (€) si rompono: scrivere gli script
   in un file nella scratchpad ed eseguirlo.
+- Odoo 20, carrello: dopo ogni modifica `updateQuickReorderSidebar` clicca `#quick_reorder_button`;
+  se il tema lo toglie dalla pagina la rimozione resta in caricamento (errore JS). Nasconderlo
+  (`d-none`, `views/checkout.xml`), mai rimuoverlo (22/12, tema 3.65.0).

@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Checkout in the theme's voice: Italian labels Odoo 20 leaves in English, no quick reorder. -->
+    <!-- Checkout in the theme's voice: Italian labels Odoo 20 leaves in English, no quick reorder (hidden). -->
     <template id="checkout_cart_summary" inherit_id="website_sale.cart" name="Torrepulia cart heading">
         <xpath expr="//div[@id='shop_cart']//t[@t-call='website_sale.quick_reorder_button']/.." position="attributes">
-            <attribute name="t-if">not website.torrepulia_theme_enabled</attribute>
+            <!-- Hidden, not removed: after every cart change Odoo's updateQuickReorderSidebar clicks the
+                 button, and without it the removal stopped on a JS error with the spinner on (22/12). -->
+            <attribute name="t-att-class">'ms-3 border-start ps-2' + (' d-none' if website.torrepulia_theme_enabled else '')</attribute>
         </xpath>
     </template>
 
