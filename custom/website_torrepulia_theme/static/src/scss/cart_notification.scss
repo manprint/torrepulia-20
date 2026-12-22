@@ -1,0 +1,76 @@
+// "Added to cart" popup of Odoo (website_sale ItemAddedNotification). Odoo mounts it at the end of
+// <body>, outside #wrapwrap.tp-site, so the theme's variables and buttons do not reach it: scoped
+// here to the pages of the Torrepulia site, with the same paper, line and olive as the consent bar.
+body:has(> #wrapwrap.tp-site) [name="o_cart_notification_container"] {
+    .toast {
+        width: 23rem;
+        max-width: calc(100vw - 32px);
+        border: 1px solid var(--tp-line, #d2dcd4);
+        border-radius: var(--tp-control-radius, 3px);
+        background: var(--tp-paper, #fcfbf9);
+        box-shadow: 0 18px 40px rgba(24, 35, 31, .14);
+        color: var(--tp-ink, #18231f);
+        font-family: "Manrope", sans-serif;
+        font-size: .9375rem;
+        line-height: 1.5;
+        animation: tp-cart-toast-in 220ms cubic-bezier(.23, 1, .32, 1);
+    }
+    .toast-body {
+        padding: 20px;
+
+        &::before {
+            content: "Aggiunto al carrello";
+            display: block;
+            margin-bottom: 14px;
+            font: 400 1.25rem/1.25 "Libre Caslon Display", Georgia, serif;
+            color: var(--tp-ink, #18231f);
+        }
+    }
+    .o_cart_product_image img {
+        width: 64px;
+        height: 64px;
+        object-fit: contain;
+        margin: 0 !important;
+        border-radius: var(--tp-control-radius, 3px) !important;
+        background: var(--tp-pale, #eef2ed);
+    }
+    .o_cart_item_count {
+        min-width: 22px;
+        padding: 4px 6px;
+        border-radius: 11px;
+        background: var(--tp-olive, #2e493b) !important;
+        color: #fff;
+        font-size: .75rem;
+        font-weight: 600;
+    }
+    .toast-body > .d-flex {
+        padding-bottom: 16px;
+        margin-bottom: 16px !important;
+        border-bottom: 1px solid var(--tp-line, #d2dcd4);
+    }
+    .toast-body > .d-flex > .d-flex > .flex-column > span:first-child { font-weight: 600; }
+    .text-muted { color: var(--tp-muted, #526056) !important; }
+    .btn-primary {
+        min-height: var(--tp-control, 3rem);
+        padding: var(--tp-control-padding, .75rem 1.5rem);
+        border: 1px solid var(--tp-olive, #2e493b);
+        border-radius: var(--tp-control-radius, 3px);
+        background: var(--tp-olive, #2e493b);
+        color: #fff;
+        font-weight: 600;
+        transition: background-color 160ms ease-out, border-color 160ms ease-out;
+
+        &:hover, &:focus-visible { background: var(--tp-action-hover, #20362a); border-color: var(--tp-action-hover, #20362a); color: #fff; }
+        &:focus-visible { outline: 3px solid var(--tp-wine, #b4931e); outline-offset: 3px; }
+        &:active { transform: scale(.98); }
+    }
+}
+
+@keyframes tp-cart-toast-in {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body:has(> #wrapwrap.tp-site) [name="o_cart_notification_container"] .toast { animation: none; }
+}
